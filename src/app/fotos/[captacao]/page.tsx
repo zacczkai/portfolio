@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: ShootPageProps): Promise<Meta
   const { captacao } = await params;
   const shoot = getShootBySlug(captacao);
   if (!shoot) return {};
-  const title = `${shoot.title.pt} | Fotos de Enzo Guerreiro`;
+  const title = `${shoot.title.pt} | Fotografia de Enzo Guerreiro`;
   const description = `${shoot.title.pt}: ${shoot.photos.length} fotos de Enzo Guerreiro.`;
 
   return {

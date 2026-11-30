@@ -6,6 +6,7 @@ import ContactSheet, { type ContactSection } from "@/components/photos/ContactSh
 import PhotoLightbox from "@/components/photos/PhotoLightbox";
 import PhotoRing, { type RingItem } from "@/components/photos/PhotoRing";
 import PhotosShell from "@/components/photos/PhotosShell";
+import ShootTitle from "@/components/photos/ShootTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Photo, PhotoShoot } from "@/data/photos";
 import { uiCopy } from "@/data/ui-copy";
@@ -32,7 +33,7 @@ export default function PhotosIndex({ shoots, loosePhotos }: PhotosIndexProps) {
   const sections: ContactSection[] = [
     ...shoots.map((shoot) => ({
       key: shoot.slug,
-      title: shoot.title[lang],
+      title: <ShootTitle shoot={shoot} language={lang} />,
       count: `${shoot.photos.length} ${copy.count}`,
       photos: shoot.photos,
       coverId: shoot.cover.id,
@@ -63,7 +64,7 @@ export default function PhotosIndex({ shoots, loosePhotos }: PhotosIndexProps) {
           showNames
           renderCaption={(step) => (
             <>
-              <h2>{shoots[step].title[lang]}</h2>
+              <h2><ShootTitle shoot={shoots[step]} language={lang} /></h2>
               <p>{shoots[step].photos.length} {copy.count}</p>
               <Link href={`/fotos/${shoots[step].slug}`}>{copy.open}</Link>
             </>

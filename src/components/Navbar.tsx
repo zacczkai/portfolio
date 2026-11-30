@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ShutterLink } from "@/components/photos/Shutter";
 import LanguageToggle from "@/components/LanguageToggle";
 import { uiCopy } from "@/data/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
@@ -106,6 +107,9 @@ export default function Navbar() {
 
   const hrefFor = ({ id, href }: { id: string; href?: string }) => href ?? (isHome ? `#${id}` : `/#${id}`);
 
+  const sectionLinkClass = (id: string) => `inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === id ? "border-projetor text-white" : "border-transparent text-projetor/75 hover:text-white"}`;
+  const drawerLinkClass = "type-display flex min-h-20 items-center text-4xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade";
+
   return (
     <>
       <motion.nav
@@ -124,13 +128,17 @@ export default function Navbar() {
             <ul className="flex items-center gap-6 xl:gap-8">
               {links.map((link) => (
                 <li key={link.id}>
-                  <a
-                    href={hrefFor(link)}
-                    aria-current={isHome && activeSection === link.id ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === link.id ? "border-projetor text-white" : "border-transparent text-projetor/75 hover:text-white"}`}
-                  >
-                    {link.label}
-                  </a>
+                  {link.href ? (
+                    <ShutterLink href={link.href} className={sectionLinkClass(link.id)}>{link.label}</ShutterLink>
+                  ) : (
+                    <a
+                      href={hrefFor(link)}
+                      aria-current={isHome && activeSection === link.id ? "page" : undefined}
+                      className={sectionLinkClass(link.id)}
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -190,13 +198,11 @@ export default function Navbar() {
               <ul className="flex flex-1 flex-col justify-center">
                 {links.map((link, index) => (
                   <motion.li key={link.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.06 }} className="border-b border-white/10">
-                    <a
-                      href={hrefFor(link)}
-                      onClick={closeDrawer}
-                      className="type-display flex min-h-20 items-center text-4xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
-                    >
-                      {link.label}
-                    </a>
+                    {link.href ? (
+                      <ShutterLink href={link.href} onClick={closeDrawer} className={drawerLinkClass}>{link.label}</ShutterLink>
+                    ) : (
+                      <a href={hrefFor(link)} onClick={closeDrawer} className={drawerLinkClass}>{link.label}</a>
+                    )}
                   </motion.li>
                 ))}
               </ul>

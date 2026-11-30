@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Photo } from "@/data/photos";
 import type { Language } from "@/data/projects";
 import { cloudinaryPhotoLoader } from "@/lib/cloudinary";
 
 export interface ContactSection {
   key: string;
-  title: string;
+  title: ReactNode;
   count: string;
   photos: readonly Photo[];
   coverId?: string;

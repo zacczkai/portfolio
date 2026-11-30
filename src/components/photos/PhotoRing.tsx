@@ -32,6 +32,8 @@ interface PhotoRingProps {
   stepCount: number;
   language: Language;
   title: string;
+  /** Title with links. Falls back to the plain title. */
+  titleContent?: ReactNode;
   subtitle?: string;
   scrollHint: string;
   stepsLabel: string;
@@ -48,6 +50,7 @@ export default function PhotoRing({
   stepCount,
   language,
   title,
+  titleContent,
   subtitle,
   scrollHint,
   stepsLabel,
@@ -85,8 +88,8 @@ export default function PhotoRing({
   return (
     <section ref={sectionRef} className="fotos-scene" style={style} data-open={isOpen || undefined}>
       <div className="fotos-stage">
-        <motion.div className="fotos-ring-title" style={{ opacity: titleOpacity }}>
-          <h1>{hovered ?? title}</h1>
+        <motion.div className="fotos-ring-title" style={{ opacity: titleOpacity }} inert={isOpen}>
+          <h1 data-long={(hovered ?? title).length > 14 || undefined}>{hovered ?? titleContent ?? title}</h1>
           <p>{hovered ? " " : subtitle}</p>
         </motion.div>
 

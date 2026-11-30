@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { ShutterLink } from "@/components/photos/Shutter";
 import { useLanguage } from "@/context/LanguageContext";
 import { uiCopy } from "@/data/ui-copy";
 
@@ -13,7 +13,7 @@ export default function PhotosTeaser() {
       <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36 xl:px-16">
         <h2 id="fotos-teaser-title">{copy.teaserTitle}</h2>
         <p>{copy.teaserBody}</p>
-        <Link href="/fotos">{copy.teaserCta}</Link>
+        <ShutterLink href="/fotos">{copy.teaserCta}</ShutterLink>
       </div>
     </section>
   );

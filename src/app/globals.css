@@ -269,9 +269,104 @@ body {
   }
 }
 
+/* Baryta paper under soft window light. Shared by the photo pages and the home teaser. */
+:root {
+  --papel: #f0f1f1;
+  --papel-grao: 560px;
+  --papel-luz:
+    url("/images/papel.webp") 0 0 / var(--papel-grao) var(--papel-grao),
+    radial-gradient(120% 95% at 22% 4%, #ffffff 0%, #f8f9f9 36%, #eceeee 72%, #dfe2e3 100%);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --papel-grao: 400px;
+  }
+}
+
 .fotos-teaser {
-  background: #fafafa;
+  position: relative;
+  background: var(--papel-luz);
+  background-blend-mode: multiply;
   color: #000000;
+}
+
+.shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  cursor: progress;
+}
+
+.shutter[data-phase="opening"] {
+  pointer-events: none;
+}
+
+.shutter svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shutter-blade {
+  stroke: #3a3a3a;
+  stroke-width: 0.12;
+  stroke-linejoin: round;
+}
+
+.shutter[data-phase="closing"] .shutter-iris {
+  animation: shutter-turn 560ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.shutter[data-phase="closing"] .shutter-blade {
+  animation: shutter-blade 560ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+.shutter[data-phase="opening"] .shutter-iris {
+  animation: shutter-turn-out 950ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+.shutter[data-phase="opening"] .shutter-blade {
+  animation: shutter-blade-out 950ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes shutter-turn {
+  from {
+    rotate: -75deg;
+  }
+
+  to {
+    rotate: 0deg;
+  }
+}
+
+@keyframes shutter-turn-out {
+  to {
+    rotate: 90deg;
+  }
+}
+
+@keyframes shutter-blade-out {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 80px 0;
+  }
+}
+
+/* 80 units: the octagon is larger than the screen. 0: the blades meet. */
+@keyframes shutter-blade {
+  from {
+    translate: 80px 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
 }
 
 .fotos-teaser h2 {
@@ -285,7 +380,7 @@ body {
 
 .fotos-teaser p {
   margin-top: 1.5rem;
-  color: #636363;
+  color: #505253;
   font-size: clamp(1.125rem, 1.6vw, 1.5rem);
 }
 

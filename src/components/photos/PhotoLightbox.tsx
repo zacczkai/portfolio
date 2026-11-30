@@ -7,6 +7,7 @@ import PhotoZoom, { type ZoomTarget } from "@/components/photos/PhotoZoom";
 import type { Photo } from "@/data/photos";
 import type { Language } from "@/data/projects";
 import { uiCopy } from "@/data/ui-copy";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CLOUDINARY_PHOTO_ZOOM_SIZE, cloudinaryPhotoLoader } from "@/lib/cloudinary";
 
 interface PhotoLightboxProps {
@@ -23,6 +24,7 @@ const MAX_ZOOM = 3.5;
 
 export default function PhotoLightbox({ photos, initialIndex, language, onClose }: PhotoLightboxProps) {
   const copy = uiCopy[language].photos;
+  const isTouch = useMediaQuery("(pointer: coarse)");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const zoomButtonRef = useRef<HTMLButtonElement>(null);
@@ -103,6 +105,8 @@ export default function PhotoLightbox({ photos, initialIndex, language, onClose 
     if (!swiped.current) zoomAt({ x: event.clientX, y: event.clientY });
   };
 
+  const hint = isTouch ? copy.zoomHintTouch : copy.zoomHintClick;
+  const status = !zoom ? hint : isZoomLoading ? copy.zoomLoading : copy.zoomReady;
   const around = [...new Set([index, (index + 1) % photos.length, (index - 1 + photos.length) % photos.length])];
 
   return (
@@ -159,7 +163,8 @@ export default function PhotoLightbox({ photos, initialIndex, language, onClose 
         />
       )}
       <p className="fotos-lightbox-count" aria-live="polite">
-        <span>{isZoomLoading ? copy.zoomLoading : photo.alt[language]}</span>
+        <span className="sr-only">{photo.alt[language]}</span>
+        <span>{status}</span>
         <span>{index + 1} {copy.of} {photos.length}</span>
       </p>
       <button

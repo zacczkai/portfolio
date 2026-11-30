@@ -6,6 +6,7 @@ import ContactSheet from "@/components/photos/ContactSheet";
 import PhotoLightbox from "@/components/photos/PhotoLightbox";
 import PhotoRing, { type RingItem } from "@/components/photos/PhotoRing";
 import PhotosShell from "@/components/photos/PhotosShell";
+import ShootTitle from "@/components/photos/ShootTitle";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Photo, PhotoShoot } from "@/data/photos";
 import { uiCopy } from "@/data/ui-copy";
@@ -37,6 +38,7 @@ export default function ShootView({ shoot, next }: ShootViewProps) {
   const indexInSelection = (photo: Photo) => selection.findIndex(({ id }) => id === photo.id);
   const stepNumbers = steps.map((step) => step.map((photo) => indexInSelection(photo) + 1).join(` ${copy.and} `));
   const query = mode === "contact" && canSwitch ? "?ver=contato" : "";
+  const titleContent = <ShootTitle shoot={shoot} language={lang} />;
   const count = `${shoot.photos.length} ${copy.count}`;
 
   return (
@@ -48,6 +50,7 @@ export default function ShootView({ shoot, next }: ShootViewProps) {
           stepCount={steps.length}
           language={lang}
           title={shoot.title[lang]}
+          titleContent={titleContent}
           subtitle={count}
           scrollHint={copy.scroll}
           stepsLabel={copy.steps}
@@ -56,14 +59,14 @@ export default function ShootView({ shoot, next }: ShootViewProps) {
           onOpen={(photo) => setEnlarged({ photos: selection, index: indexInSelection(photo) })}
           renderCaption={(step) => (
             <>
-              <h2>{shoot.title[lang]}</h2>
+              <h2>{titleContent}</h2>
               <p>{stepNumbers[step]} {copy.of} {selection.length}</p>
             </>
           )}
         />
       ) : (
         <ContactSheet
-          sections={[{ key: shoot.slug, title: shoot.title[lang], count, photos: shoot.photos, coverId: shoot.cover.id }]}
+          sections={[{ key: shoot.slug, title: titleContent, count, photos: shoot.photos, coverId: shoot.cover.id }]}
           language={lang}
           enlargeLabel={copy.enlarge}
           headingLevel={1}

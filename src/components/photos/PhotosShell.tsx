@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
+import { ShutterLink } from "@/components/photos/Shutter";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { uiCopy } from "@/data/ui-copy";
@@ -28,10 +29,16 @@ export default function PhotosShell({ mode, canSwitch, onModeChange, backHref, c
   return (
     <main className="fotos">
       <header className="fotos-header">
-        <Link href={backHref ?? "/"} className="fotos-back">
-          <ArrowLeft aria-hidden="true" />
-          <span>{backHref ? copy.allPhotos : copy.backToSite}</span>
-        </Link>
+        {backHref ? (
+          <Link href={backHref} className="fotos-back">
+            <ArrowLeft aria-hidden="true" />
+            <span>{copy.allPhotos}</span>
+          </Link>
+        ) : (
+          <ShutterLink href="/" className="fotos-back fotos-profile">
+            <span>{copy.backToSite}</span>
+          </ShutterLink>
+        )}
         {canSwitch && (
           <div className="fotos-modes" role="group" aria-label={copy.view}>
             {modes.map(({ id, label }) => (

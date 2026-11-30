@@ -9,9 +9,16 @@ export interface Photo {
   alt: Record<Language, string>;
 }
 
+/** Profile mentioned in the title. The handle must appear in it, in both languages. */
+export interface PhotoCredit {
+  handle: string;
+  url: string;
+}
+
 export interface PhotoShoot {
   slug: string;
   title: Record<Language, string>;
+  credit?: PhotoCredit;
   cover: Photo;
   photos: readonly Photo[];
   /** Photos shown in the scroll sequence. Two photos in one step form a diptych. */
@@ -24,16 +31,21 @@ type AltText = readonly [pt: string, en: string];
 interface ShootDefinition {
   slug: Exclude<Folder, "diversos">;
   title: Record<Language, string>;
+  credit?: PhotoCredit;
   /** Cover first. An array inside the list is a diptych. */
   selection: readonly (string | readonly [string, string])[];
 }
 
 const CLOUD_BASE = "https://res.cloudinary.com/amh1rowo/image/upload";
 
+const sitaUse: PhotoCredit = { handle: "@sita_use", url: "https://www.instagram.com/sita_use/" };
+const borogodoModels: PhotoCredit = { handle: "@borogodomodels", url: "https://www.instagram.com/borogodomodels/" };
+
 const definitions: readonly ShootDefinition[] = [
   {
     slug: "colecao-nova-sita",
-    title: { pt: "Sita, coleção nova", en: "Sita, new collection" },
+    title: { pt: "Nova Coleção @sita_use", en: "New Collection @sita_use" },
+    credit: sitaUse,
     selection: [
       "fundo_azul_1",
       "artistico_1",
@@ -49,7 +61,8 @@ const definitions: readonly ShootDefinition[] = [
   },
   {
     slug: "atelie-sita",
-    title: { pt: "Ateliê Sita", en: "Sita studio" },
+    title: { pt: "Captação Ateliê @sita_use", en: "Atelier Shoot @sita_use" },
+    credit: sitaUse,
     selection: [
       "rabiscos_2",
       "sita_costurando",
@@ -64,7 +77,7 @@ const definitions: readonly ShootDefinition[] = [
   },
   {
     slug: "marca-sita",
-    title: { pt: "Marca Sita", en: "Sita brand" },
+    title: { pt: "Cobertura Evento: da matéria ao movimento", en: "Event Coverage: da matéria ao movimento" },
     selection: [
       "roupas_sita_2",
       "roupas_sita_3",
@@ -78,7 +91,7 @@ const definitions: readonly ShootDefinition[] = [
   },
   {
     slug: "cafe",
-    title: { pt: "Café", en: "Coffee" },
+    title: { pt: "Ativação Sorso Caffè", en: "Sorso Caffè Activation" },
     selection: [
       "iced_latte_6",
       "cafe_influencer_2",
@@ -94,7 +107,8 @@ const definitions: readonly ShootDefinition[] = [
   },
   {
     slug: "modelos",
-    title: { pt: "Modelos", en: "Models" },
+    title: { pt: "Ensaio @borogodomodels", en: "Shoot @borogodomodels" },
+    credit: borogodoModels,
     selection: [
       "3_juntas_2",
       "modelo_2_6",
@@ -252,7 +266,7 @@ function buildPhotos(folder: Folder, title: Record<Language, string>): readonly 
   });
 }
 
-function buildShoot({ slug, title, selection }: ShootDefinition): PhotoShoot {
+function buildShoot({ slug, title, credit, selection }: ShootDefinition): PhotoShoot {
   const photos = buildPhotos(slug, title);
   const find = (id: string) => {
     const photo = photos.find((candidate) => candidate.id === id);
@@ -260,7 +274,7 @@ function buildShoot({ slug, title, selection }: ShootDefinition): PhotoShoot {
     return photo;
   };
   const steps = selection.map((step) => (typeof step === "string" ? [find(step)] : step.map(find)));
-  return { slug, title, photos, steps, cover: steps[0][0] };
+  return { slug, title, credit, photos, steps, cover: steps[0][0] };
 }
 
 export const photoShoots: readonly PhotoShoot[] = definitions.map(buildShoot);

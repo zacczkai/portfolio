@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Anek_Latin, Geist_Mono } from "next/font/google";
+import { ShutterProvider } from "@/components/photos/Shutter";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
@@ -45,7 +46,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
       </head>
       <body className="antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <ShutterProvider>{children}</ShutterProvider>
+        </LanguageProvider>
         <Analytics />
       </body>
     </html>

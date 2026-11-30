@@ -2,7 +2,7 @@ import type { Viewport } from "next";
 import "./fotos.css";
 
 export const viewport: Viewport = {
-  themeColor: "#fafafa",
+  themeColor: "#f0f1f1",
 };
 
 export default function PhotosLayout({ children }: Readonly<{ children: React.ReactNode }>) {

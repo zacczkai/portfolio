@@ -61,6 +61,16 @@ test("selects at most 14 photos per shoot, opens with the cover and describes ea
   }
 });
 
+test("credits the profile named in the title, in both languages", () => {
+  const credited = photoShoots.filter((shoot) => shoot.credit);
+  assert.deepEqual(credited.map((shoot) => shoot.slug), ["colecao-nova-sita", "atelie-sita", "modelos"]);
+  for (const { title, credit } of credited) {
+    assert.equal(credit.url, `https://www.instagram.com/${credit.handle.slice(1)}/`);
+    for (const text of Object.values(title)) assert.equal(text.split(credit.handle).length, 2);
+  }
+  for (const { title, credit } of photoShoots) if (!credit) assert.doesNotMatch(title.pt, /@/);
+});
+
 test("only pairs portrait photos in diptychs", () => {
   for (const step of photoShoots.flatMap((shoot) => shoot.steps)) {
     assert.ok(step.length === 1 || step.length === 2);

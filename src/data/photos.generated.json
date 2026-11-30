@@ -1,0 +1,788 @@
+{
+  "colecao-nova-sita": [
+    {
+      "id": "artistico_1",
+      "publicId": "artistico_1",
+      "version": 1795997721,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "artistico_2",
+      "publicId": "artistico_2",
+      "version": 1795997720,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_1",
+      "publicId": "beira_da_piscina_1",
+      "version": 1795997711,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_2",
+      "publicId": "beira_da_piscina_2",
+      "version": 1795997712,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_3",
+      "publicId": "beira_da_piscina_3",
+      "version": 1795997710,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "beira_da_piscina_4",
+      "publicId": "beira_da_piscina_4",
+      "version": 1795997709,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_5",
+      "publicId": "beira_da_piscina_5",
+      "version": 1795997708,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_6",
+      "publicId": "beira_da_piscina_6",
+      "version": 1795997709,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_7",
+      "publicId": "beira_da_piscina_7",
+      "version": 1795997708,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "beira_da_piscina_8",
+      "publicId": "beira_da_piscina_8",
+      "version": 1795997707,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "detalhes",
+      "publicId": "detalhes",
+      "version": 1795997720,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fotos_piscina_1",
+      "publicId": "fotos_piscina_1",
+      "version": 1795997705,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fotos_piscina_2",
+      "publicId": "fotos_piscina_2",
+      "version": 1795997706,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fotos_piscina_3",
+      "publicId": "fotos_piscina_3",
+      "version": 1795997705,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fundo_azul_1",
+      "publicId": "fundo_azul_1",
+      "version": 1795997719,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "fundo_azul_2",
+      "publicId": "fundo_azul_2",
+      "version": 1795997718,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "fundo_branco_sentada_1",
+      "publicId": "fundo_branco_sentada_1",
+      "version": 1795997717,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fundo_branco_sentada_2",
+      "publicId": "fundo_branco_sentada_2",
+      "version": 1795997717,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fundo_branco_sentada_3",
+      "publicId": "fundo_branco_sentada_3",
+      "version": 1795997717,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fundo_vermleho",
+      "publicId": "fundo_vermleho",
+      "version": 1795997718,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "moldura_1",
+      "publicId": "moldura_1",
+      "version": 1795997707,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "moldura_2",
+      "publicId": "moldura_2",
+      "version": 1795997705,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_1",
+      "publicId": "sentadas_vestido_1",
+      "version": 1795997713,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_2",
+      "publicId": "sentadas_vestido_2",
+      "version": 1795997715,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_3",
+      "publicId": "sentadas_vestido_3",
+      "version": 1795997715,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_4",
+      "publicId": "sentadas_vestido_4",
+      "version": 1795997713,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_5",
+      "publicId": "sentadas_vestido_5",
+      "version": 1795997714,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sentadas_vestido_6",
+      "publicId": "sentadas_vestido_6",
+      "version": 1795997712,
+      "width": 6000,
+      "height": 4000
+    }
+  ],
+  "atelie-sita": [
+    {
+      "id": "assinatura",
+      "publicId": "assinatura",
+      "version": 1795998003,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "linha_esticada",
+      "publicId": "linha_esticada",
+      "version": 1795998004,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "maquina_de_costura",
+      "publicId": "maquina_de_costura",
+      "version": 1795998007,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "rabiscos_1",
+      "publicId": "rabiscos_1",
+      "version": 1795998004,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "rabiscos_2",
+      "publicId": "rabiscos_2",
+      "version": 1795998003,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sita_costurando",
+      "publicId": "sita_costurando",
+      "version": 1795998007,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sita_indo_costurar_2",
+      "publicId": "sita_indo_costurar_2",
+      "version": 1795998005,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "sita_indo_costurar_3",
+      "publicId": "sita_indo_costurar_3",
+      "version": 1795998005,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "unhas_com_linha",
+      "publicId": "unhas_com_linha",
+      "version": 1795998006,
+      "width": 6000,
+      "height": 4000
+    }
+  ],
+  "marca-sita": [
+    {
+      "id": "cafe_e_marca_sita",
+      "publicId": "cafe_e_marca_sita",
+      "version": 1795995787,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "cartoes_sita",
+      "publicId": "cartoes_sita",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "desfile_sita_cadeiras_1",
+      "publicId": "desfile_sita_cadeiras_1",
+      "version": 1795995787,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "desfile_sita_cadeiras_2",
+      "publicId": "desfile_sita_cadeiras_2",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "roupas_sita_1",
+      "publicId": "roupas_sita_1",
+      "version": 1795995787,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "roupas_sita_2",
+      "publicId": "roupas_sita_2",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "roupas_sita_3",
+      "publicId": "roupas_sita_3",
+      "version": 1795995788,
+      "width": 5522,
+      "height": 3909
+    },
+    {
+      "id": "roupas_sita_outdoor_1",
+      "publicId": "roupas_sita_outdoor_1",
+      "version": 1795995787,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "roupas_sita_outdoor_2",
+      "publicId": "roupas_sita_outdoor_2",
+      "version": 1795995787,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "roupas_sita_outdoor_3",
+      "publicId": "roupas_sita_outdoor_3",
+      "version": 1795995787,
+      "width": 4000,
+      "height": 6000
+    }
+  ],
+  "cafe": [
+    {
+      "id": "brownie_1",
+      "publicId": "brownie_1",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "brownie_2",
+      "publicId": "brownie_2",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_espaço_1",
+      "publicId": "cafe_espaço_1",
+      "version": 1795995824,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_espaço_2",
+      "publicId": "cafe_espaço_2",
+      "version": 1795995825,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_espaço_3",
+      "publicId": "cafe_espaço_3",
+      "version": 1795995825,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_influencer_1",
+      "publicId": "cafe_influencer_1",
+      "version": 1795995818,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "cafe_influencer_2",
+      "publicId": "cafe_influencer_2",
+      "version": 1795995818,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_influencer_3",
+      "publicId": "cafe_influencer_3",
+      "version": 1795995822,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "cafe_influencer_4",
+      "publicId": "cafe_influencer_4",
+      "version": 1795995822,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cafe_influencer_5",
+      "publicId": "cafe_influencer_5",
+      "version": 1795995821,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "cardapio",
+      "publicId": "cardapio",
+      "version": 1795995818,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "colocando_gelo",
+      "publicId": "colocando_gelo",
+      "version": 1795995817,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "fazendo_cafe",
+      "publicId": "fazendo_cafe",
+      "version": 1795995817,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "iced_latte_1",
+      "publicId": "iced_latte_1",
+      "version": 1795995819,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "iced_latte_2",
+      "publicId": "iced_latte_2",
+      "version": 1795995821,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "iced_latte_3",
+      "publicId": "iced_latte_3",
+      "version": 1795995821,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "iced_latte_4",
+      "publicId": "iced_latte_4",
+      "version": 1795995820,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "iced_latte_5",
+      "publicId": "iced_latte_5",
+      "version": 1795995820,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "iced_latte_6",
+      "publicId": "iced_latte_6",
+      "version": 1795995819,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "maquina_cafe_1",
+      "publicId": "maquina_cafe_1",
+      "version": 1795995824,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "maquina_cafe_2",
+      "publicId": "maquina_cafe_2",
+      "version": 1795995824,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "maquina_cafe_3",
+      "publicId": "maquina_cafe_3",
+      "version": 1795995823,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "maquina_cafe_4",
+      "publicId": "maquina_cafe_4",
+      "version": 1795995823,
+      "width": 4000,
+      "height": 6000
+    }
+  ],
+  "modelos": [
+    {
+      "id": "3_juntas_1",
+      "publicId": "3_juntas_1",
+      "version": 1795995809,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "3_juntas_2",
+      "publicId": "3_juntas_2",
+      "version": 1795995809,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_1_1",
+      "publicId": "modelo_1_1",
+      "version": 1795995807,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_1_2",
+      "publicId": "modelo_1_2",
+      "version": 1795995808,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_1_3",
+      "publicId": "modelo_1_3",
+      "version": 1795995808,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "modelo_1_4",
+      "publicId": "modelo_1_4",
+      "version": 1795995808,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "modelo_2_1",
+      "publicId": "modelo_2_1",
+      "version": 1795995806,
+      "width": 3396,
+      "height": 5225
+    },
+    {
+      "id": "modelo_2_4",
+      "publicId": "modelo_2_4",
+      "version": 1795995806,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "modelo_2_5",
+      "publicId": "modelo_2_5",
+      "version": 1795995807,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "modelo_2_6",
+      "publicId": "modelo_2_6",
+      "version": 1795995806,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_3_1",
+      "publicId": "modelo_3_1",
+      "version": 1795995805,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_3_4",
+      "publicId": "modelo_3_4",
+      "version": 1795995805,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "modelo_3_5",
+      "publicId": "modelo_3_5",
+      "version": 1795995805,
+      "width": 3681,
+      "height": 5464
+    },
+    {
+      "id": "modelo_3_6",
+      "publicId": "modelo_3_6",
+      "version": 1795995804,
+      "width": 6000,
+      "height": 4000
+    }
+  ],
+  "pedido-de-casamento": [
+    {
+      "id": "Cópia_de_DSC05520",
+      "publicId": "Cópia_de_DSC05520",
+      "version": 1789663855,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05682",
+      "publicId": "Cópia_de_DSC05682",
+      "version": 1789663855,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "Cópia_de_DSC05725",
+      "publicId": "Cópia_de_DSC05725",
+      "version": 1789663855,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05773",
+      "publicId": "Cópia_de_DSC05773",
+      "version": 1789663855,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05791",
+      "publicId": "Cópia_de_DSC05791",
+      "version": 1789663855,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05792",
+      "publicId": "Cópia_de_DSC05792",
+      "version": 1789663855,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05798",
+      "publicId": "Cópia_de_DSC05798",
+      "version": 1789663856,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05815",
+      "publicId": "Cópia_de_DSC05815",
+      "version": 1789663854,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "Cópia_de_DSC05844",
+      "publicId": "Cópia_de_DSC05844",
+      "version": 1789663854,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05887",
+      "publicId": "Cópia_de_DSC05887",
+      "version": 1789663854,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05919",
+      "publicId": "Cópia_de_DSC05919",
+      "version": 1789663854,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05962",
+      "publicId": "Cópia_de_DSC05962",
+      "version": 1789663854,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "Cópia_de_DSC05969",
+      "publicId": "Cópia_de_DSC05969",
+      "version": 1789663854,
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "id": "Cópia_de_DSC05973",
+      "publicId": "Cópia_de_DSC05973",
+      "version": 1789663854,
+      "width": 6000,
+      "height": 4000
+    }
+  ],
+  "festa-infantil": [
+    {
+      "id": "Cópia_de__MG_0048",
+      "publicId": "Cópia_de__MG_0048",
+      "version": 1789657907,
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "id": "Cópia_de__MG_0172",
+      "publicId": "Cópia_de__MG_0172",
+      "version": 1789657907,
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "id": "Cópia_de__MG_0343",
+      "publicId": "Cópia_de__MG_0343",
+      "version": 1789657907,
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "id": "Cópia_de__MG_9944",
+      "publicId": "Cópia_de__MG_9944",
+      "version": 1789657907,
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "id": "Cópia_de__MG_9957",
+      "publicId": "Cópia_de__MG_9957",
+      "version": 1789657907,
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "id": "Cópia_de_DSC04441",
+      "publicId": "Cópia_de_DSC04441",
+      "version": 1789657908,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC04628",
+      "publicId": "Cópia_de_DSC04628",
+      "version": 1789657908,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC04897",
+      "publicId": "Cópia_de_DSC04897",
+      "version": 1789657908,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC04946",
+      "publicId": "Cópia_de_DSC04946",
+      "version": 1789657908,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "Cópia_de_DSC05100",
+      "publicId": "Cópia_de_DSC05100",
+      "version": 1789657907,
+      "width": 6000,
+      "height": 4000
+    },
+    {
+      "id": "menina_de_costas",
+      "publicId": "menina_de_costas",
+      "version": 1795999889,
+      "width": 4424,
+      "height": 3456
+    }
+  ],
+  "diversos": [
+    {
+      "id": "entrevista_metropoles",
+      "publicId": "entrevista_metropoles",
+      "version": 1795995788,
+      "width": 6000,
+      "height": 4000
+    }
+  ]
+}

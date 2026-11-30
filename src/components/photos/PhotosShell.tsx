@@ -1,0 +1,51 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import type { ReactNode } from "react";
+import LanguageToggle from "@/components/LanguageToggle";
+import { useLanguage } from "@/context/LanguageContext";
+import { uiCopy } from "@/data/ui-copy";
+import type { PhotoMode } from "@/hooks/usePhotoMode";
+
+interface PhotosShellProps {
+  mode: PhotoMode;
+  canSwitch: boolean;
+  onModeChange: (mode: PhotoMode) => void;
+  /** Present on shoot pages: link back to the list of shoots. */
+  backHref?: string;
+  children: ReactNode;
+}
+
+export default function PhotosShell({ mode, canSwitch, onModeChange, backHref, children }: PhotosShellProps) {
+  const { lang } = useLanguage();
+  const copy = uiCopy[lang].photos;
+  const modes: readonly { id: PhotoMode; label: string }[] = [
+    { id: "sequence", label: copy.sequence },
+    { id: "contact", label: copy.contactSheet },
+  ];
+
+  return (
+    <main className="fotos">
+      <header className="fotos-header">
+        <Link href={backHref ?? "/"} className="fotos-back">
+          <ArrowLeft aria-hidden="true" />
+          <span>{backHref ? copy.allPhotos : copy.backToSite}</span>
+        </Link>
+        {canSwitch && (
+          <div className="fotos-modes" role="group" aria-label={copy.view}>
+            {modes.map(({ id, label }) => (
+              <button key={id} type="button" aria-pressed={mode === id} onClick={() => mode !== id && onModeChange(id)}>{label}</button>
+            ))}
+          </div>
+        )}
+        <LanguageToggle tone="light" />
+      </header>
+      {children}
+      <footer className="fotos-footer">
+        <Link href="/">Enzo Guerreiro</Link>
+        <Link href="/#contato">{copy.contact}</Link>
+      </footer>
+    </main>
+  );
+}

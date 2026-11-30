@@ -105,3 +105,40 @@ export function getCloudinaryPreviewSources(
     url: getCloudinaryPreviewUrl(sourceUrl, preview, width),
   }));
 }
+
+export const CLOUDINARY_PHOTO_WIDTHS = [320, 640, 1080, 1600, 2400] as const;
+
+const PHOTO_WIDTH_TOLERANCE = 0.83;
+
+/** Rounds up to a fixed width, so each photo has at most five renditions and never looks soft. */
+export function getPhotoRenditionWidth(width: number) {
+  validateWidth(width);
+  return CLOUDINARY_PHOTO_WIDTHS.find((candidate) => candidate >= width * PHOTO_WIDTH_TOLERANCE)
+    ?? CLOUDINARY_PHOTO_WIDTHS.at(-1)!;
+}
+
+export const CLOUDINARY_PHOTO_ZOOM_SIZE = 3840;
+
+function transformPhoto(sourceUrl: string, transformations: string) {
+  const marker = "/image/upload/";
+  const markerIndex = sourceUrl.indexOf(marker);
+  if (markerIndex === -1) {
+    throw new Error("A URL precisa apontar para uma imagem do Cloudinary.");
+  }
+  const start = markerIndex + marker.length;
+  return `${sourceUrl.slice(0, start)}${transformations}/${sourceUrl.slice(start)}`;
+}
+
+export function getCloudinaryPhotoUrl(sourceUrl: string, width: number) {
+  return transformPhoto(sourceUrl, `c_limit,w_${getPhotoRenditionWidth(width)},q_auto,f_auto`);
+}
+
+/** High definition rendition: 4K on the longest side, requested only when someone zooms in. */
+export function getCloudinaryPhotoZoomUrl(sourceUrl: string) {
+  const size = CLOUDINARY_PHOTO_ZOOM_SIZE;
+  return transformPhoto(sourceUrl, `c_limit,w_${size},h_${size},q_auto:best,f_auto`);
+}
+
+export function cloudinaryPhotoLoader({ src, width }: { src: string; width: number }) {
+  return getCloudinaryPhotoUrl(src, width);
+}

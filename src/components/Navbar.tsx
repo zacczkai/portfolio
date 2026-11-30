@@ -29,11 +29,12 @@ export default function Navbar() {
     if (Math.abs(current - previous) > 2) setIsScrollingDown(current > previous);
   });
 
-  const links = useMemo(
+  const links = useMemo<{ id: string; label: string; href?: string }[]>(
     () => [
       { id: "trabalhos", label: copy.work },
       { id: "design", label: copy.design },
       { id: "arquivo", label: copy.archive },
+      { id: "fotos", label: copy.photos, href: "/fotos" },
       { id: "sobre", label: copy.about },
       { id: "contato", label: copy.contact },
     ],
@@ -103,7 +104,7 @@ export default function Navbar() {
     };
   }, [closeDrawer, isDrawerOpen]);
 
-  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  const hrefFor = ({ id, href }: { id: string; href?: string }) => href ?? (isHome ? `#${id}` : `/#${id}`);
 
   return (
     <>
@@ -124,7 +125,7 @@ export default function Navbar() {
               {links.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={hrefFor(link.id)}
+                    href={hrefFor(link)}
                     aria-current={isHome && activeSection === link.id ? "page" : undefined}
                     className={`inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === link.id ? "border-projetor text-white" : "border-transparent text-projetor/75 hover:text-white"}`}
                   >
@@ -190,7 +191,7 @@ export default function Navbar() {
                 {links.map((link, index) => (
                   <motion.li key={link.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.06 }} className="border-b border-white/10">
                     <a
-                      href={hrefFor(link.id)}
+                      href={hrefFor(link)}
                       onClick={closeDrawer}
                       className="type-display flex min-h-20 items-center text-4xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
                     >

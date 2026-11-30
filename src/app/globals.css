@@ -268,3 +268,45 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.fotos-teaser {
+  background: #fafafa;
+  color: #000000;
+}
+
+.fotos-teaser h2 {
+  font-size: clamp(2.5rem, 8vw, 9rem);
+  font-stretch: 125%;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.fotos-teaser p {
+  margin-top: 1.5rem;
+  color: #636363;
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+}
+
+.fotos-teaser a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  margin-top: 2.5rem;
+  padding: 0 1.75rem;
+  background: #000000;
+  color: #fafafa;
+  font-size: 1.125rem;
+  font-weight: 500;
+  transition: background-color 200ms ease;
+}
+
+.fotos-teaser a:hover {
+  background: #d6301c;
+}
+
+.fotos-teaser a:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}

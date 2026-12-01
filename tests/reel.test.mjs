@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getPosterTime, projects, reelProjects, verticalProjects } from "../src/data/projects.ts";
+import { getPosterTime, institutionalVideos, personalVerticals, reelProjects } from "../src/data/projects.ts";
 import {
   formatTimecode,
   getActiveTake,
@@ -36,25 +36,23 @@ test("sizes timeline clips by their real preview duration", () => {
   assert.deepEqual(getClipStops([1, 1, 2]), [0, 0.25, 0.5, 1]);
 });
 
-test("vertical cuts hold every portrait piece and skip the black opening frame", () => {
-  assert.deepEqual(verticalProjects.map((project) => project.slug), [
-    "naruto-manga-motion",
+test("institutional video keeps the landscape piece first and skips the black opening frame", () => {
+  assert.deepEqual(institutionalVideos.map((project) => project.slug), [
+    "institucional-7-anos",
     "workshop-df-previcom",
     "conselho-deliberativo",
   ]);
-  const council = verticalProjects.find((project) => project.slug === "conselho-deliberativo");
+  const council = institutionalVideos.find((project) => project.slug === "conselho-deliberativo");
   assert.equal(getPosterTime(council.media), 4);
-  assert.equal(getPosterTime(verticalProjects[0].media), verticalProjects[0].media.preview.start);
+  assert.equal(getPosterTime(institutionalVideos[1].media), institutionalVideos[1].media.preview.start);
 });
 
-test("the reel holds every landscape motion piece, featured work first", () => {
+test("the reel holds only personal landscape pieces, featured work first", () => {
   assert.deepEqual(reelProjects.map((project) => project.slug), [
     "spider-verse-frenesi-dualidade",
-    "institucional-7-anos",
     "la-la-land-estetica-melancolia",
     "fight-club-peso-projecao",
   ]);
-  const landscape = projects.filter((project) => project.media.kind === "video" && project.media.orientation === "landscape");
-  assert.equal(reelProjects.length, landscape.length);
+  assert.deepEqual(personalVerticals.map((project) => project.slug), ["naruto-manga-motion"]);
   for (const project of reelProjects) assert.match(project.grade ?? "", /^#[0-9A-F]{6}$/i);
 });

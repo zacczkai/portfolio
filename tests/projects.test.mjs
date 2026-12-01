@@ -83,19 +83,15 @@ test("orders the three cinematic highlights as Spider-Verse, Institutional and L
   );
 });
 
-test("provides circular previous and next case navigation", () => {
-  const first = projects[0];
-  const last = projects.at(-1);
-  assert.ok(last);
+test("provides circular previous and next case navigation inside one context", () => {
+  for (const context of ["institutional", "authorial"]) {
+    const siblings = projects.filter((project) => project.context === context);
+    const first = siblings[0];
+    const last = siblings.at(-1);
 
-  assert.deepEqual(getAdjacentProjects(first.slug), {
-    previous: last,
-    next: projects[1],
-  });
-  assert.deepEqual(getAdjacentProjects(last.slug), {
-    previous: projects.at(-2),
-    next: first,
-  });
+    assert.deepEqual(getAdjacentProjects(first.slug), { previous: last, next: siblings[1] });
+    assert.deepEqual(getAdjacentProjects(last.slug), { previous: siblings.at(-2), next: first });
+  }
   assert.equal(getAdjacentProjects("projeto-inexistente"), undefined);
 });
 

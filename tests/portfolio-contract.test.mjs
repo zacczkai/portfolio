@@ -9,7 +9,7 @@ test("keeps the language control owned by the responsive navbar", async () => {
   const navbar = await read("src/components/Navbar.tsx");
 
   assert.equal((page.match(/<LanguageToggle\s*\/?/g) ?? []).length, 0);
-  assert.match(navbar, /<LanguageToggle\s*\/>/);
+  assert.match(navbar, /<LanguageToggle\b/);
 });
 
 test("exposes keyboard-accessible navigation without the old project dialog", async () => {
@@ -39,13 +39,15 @@ test("keeps preview video and static project route accessibility contracts", asy
   assert.match(route, /notFound\(\)/);
 });
 
-test("makes design a first-class home destination", async () => {
+test("presents the author first, then institutional and personal work apart", async () => {
   const page = await read("src/app/page.tsx");
   const navbar = await read("src/components/Navbar.tsx");
+  const institutional = await read("src/components/Institutional.tsx");
 
-  assert.match(page, /DesignShowcase/);
-  assert.match(navbar, /id: "design"/);
-  assert.match(navbar, /copy\.design/);
+  assert.match(page, /<Hero \/>\s*<Institutional \/>\s*<Personal \/>/);
+  assert.match(institutional, /DesignShowcase/);
+  assert.match(navbar, /id: "institucional"/);
+  assert.match(navbar, /id: "pessoal"/);
 });
 
 test("uses a reusable accessible carousel instead of a static gallery grid", async () => {

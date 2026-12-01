@@ -12,7 +12,7 @@ export default function Contact() {
   const copy = uiCopy[lang].contact;
 
   return (
-    <footer id="contato" className="scroll-mt-16 border-t border-white/15 bg-sala text-projetor">
+    <footer id="contato" data-tone="dark" className="scroll-mt-16 border-t border-white/15 bg-sala text-projetor">
       <div className="mx-auto max-w-[1600px] px-5 pb-6 pt-20 sm:px-8 sm:pt-28 lg:px-12 xl:px-16">
         <h2 className="type-display max-w-[16ch] text-balance text-[length:clamp(3.25rem,min(11vw,20svh),13rem)]">{copy.title}</h2>
         <a

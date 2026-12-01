@@ -11,6 +11,8 @@
   --projetor: #f1eee6;
   --penumbra: #8c8a84;
   --mesa: #e8ebee;
+  --folha: #f6f7f8;
+  --mata: #14503c;
   --grade: var(--projetor);
   --background: var(--sala);
   --foreground: var(--projetor);
@@ -25,6 +27,8 @@
   --color-projetor: var(--projetor);
   --color-penumbra: var(--penumbra);
   --color-mesa: var(--mesa);
+  --color-folha: var(--folha);
+  --color-mata: var(--mata);
   --color-grade: var(--grade);
   --font-sans: var(--font-anek);
   --font-mono: var(--font-geist-mono);
@@ -71,45 +75,6 @@ body {
   letter-spacing: -0.005em;
 }
 
-.vertical-cut {
-  width: 100%;
-}
-
-.vertical-cut-media {
-  width: min(100%, calc((100svh - 7rem) * 9 / 16));
-}
-
-@media (max-width: 1023px) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-
-  .vertical-cut {
-    scroll-snap-align: start;
-  }
-
-  .vertical-cuts-intro {
-    scroll-snap-align: start;
-    scroll-margin-top: 5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .vertical-cut {
-    width: min(calc((100svh - 19rem) * 9 / 16), calc((100vw - 8rem) / 3), 24rem);
-  }
-
-  .vertical-cut-media {
-    width: 100%;
-  }
-}
-
-@media (min-width: 1280px) {
-  .vertical-cut {
-    width: min(calc((100svh - 13rem) * 9 / 16), calc((min(100vw, 100rem) * 0.75 - 13rem) / 3), 24rem);
-  }
-}
-
 ::view-transition-group(.morph) {
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -145,37 +110,21 @@ body {
   }
 }
 
-.reel-name {
-  animation: reel-name-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.hero-name {
+  font-size: min(25vw, 24svh);
+  white-space: normal;
+  overflow-x: clip;
+  animation: hero-name-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.reel-card {
-  animation: reel-card-out 700ms ease-in 2800ms both;
-}
-
-@keyframes reel-card-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  to {
-    opacity: 0;
-    transform: translateY(-3%);
+@media (min-width: 640px) {
+  .hero-name {
+    font-size: min(17.2vw, 30svh);
+    white-space: nowrap;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reel-card {
-    animation: none !important;
-  }
-}
-
-.reel[data-static] .reel-card {
-  animation: none;
-}
-
-@keyframes reel-name-in {
+@keyframes hero-name-in {
   from {
     font-stretch: 125%;
     transform: translateY(6%);
@@ -213,21 +162,13 @@ body {
   transform: none !important;
 }
 
-.reel[data-static] .reel-opening {
-  position: relative;
-  height: 100svh;
-  padding-bottom: 2rem;
-  opacity: 1 !important;
-  transform: none !important;
-}
-
 .reel[data-static] .reel-timeline {
   display: none;
 }
 
 ::selection {
-  background: var(--projetor);
-  color: var(--sala);
+  background: var(--mata);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {

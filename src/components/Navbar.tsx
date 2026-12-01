@@ -14,29 +14,41 @@ export default function Navbar() {
   const pathname = usePathname();
   const { lang } = useLanguage();
   const copy = uiCopy[lang].nav;
-  const [activeSection, setActiveSection] = useState("trabalhos");
+  const [activeSection, setActiveSection] = useState("");
+  const [isOverLight, setIsOverLight] = useState(pathname === "/");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [isOverCuts, setIsOverCuts] = useState(false);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
   const { scrollY } = useScroll();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const isHome = pathname === "/";
-  const isOverReel = isHome && activeSection === "trabalhos";
-  const hideOnPhone = isHome && isOverCuts && isScrollingDown && !isDrawerOpen;
+  const isLight = isHome && isOverLight;
+  // the reel needs the whole phone screen while it plays
+  const hideOnPhone = isHome && activeSection === "pessoal" && isScrollingDown && !isDrawerOpen;
+
+  const readSections = useCallback(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-tone]"));
+    const sectionAt = (y: number) =>
+      sections.find((section) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= y && bottom > y;
+      });
+    setIsOverLight(sectionAt(32)?.dataset.tone === "light");
+    setActiveSection(sectionAt(window.innerHeight * 0.4)?.id ?? "");
+  }, []);
 
   useMotionValueEvent(scrollY, "change", (current) => {
     const previous = scrollY.getPrevious() ?? current;
     if (Math.abs(current - previous) > 2) setIsScrollingDown(current > previous);
+    if (isHome) readSections();
   });
 
   const links = useMemo<{ id: string; label: string; href?: string }[]>(
     () => [
-      { id: "trabalhos", label: copy.work },
-      { id: "design", label: copy.design },
-      { id: "arquivo", label: copy.archive },
-      { id: "fotos", label: copy.photos, href: "/fotos" },
+      { id: "institucional", label: copy.institutional },
+      { id: "pessoal", label: copy.personal },
       { id: "sobre", label: copy.about },
+      { id: "fotos", label: copy.photos, href: "/fotos" },
       { id: "contato", label: copy.contact },
     ],
     [copy],
@@ -44,23 +56,9 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!isHome) return;
-    const sections = [...links.map((link) => link.id), "verticais"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => Boolean(section));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible?.target.id) return;
-        setIsOverCuts(visible.target.id === "verticais");
-        setActiveSection(visible.target.id === "verticais" ? "trabalhos" : visible.target.id);
-      },
-      { rootMargin: "-30% 0px -58%", threshold: [0, 0.15, 0.4] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [isHome, links]);
+    const frame = requestAnimationFrame(readSections);
+    return () => cancelAnimationFrame(frame);
+  }, [isHome, readSections]);
 
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
@@ -107,7 +105,9 @@ export default function Navbar() {
 
   const hrefFor = ({ id, href }: { id: string; href?: string }) => href ?? (isHome ? `#${id}` : `/#${id}`);
 
-  const sectionLinkClass = (id: string) => `inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === id ? "border-projetor text-white" : "border-transparent text-projetor/75 hover:text-white"}`;
+  const idleLink = isLight ? "border-transparent text-black/70 hover:text-black" : "border-transparent text-projetor/75 hover:text-white";
+  const activeLink = isLight ? "border-black text-black" : "border-projetor text-white";
+  const sectionLinkClass = (id: string) => `inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === id ? activeLink : idleLink}`;
   const drawerLinkClass = "type-display flex min-h-20 items-center text-4xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade";
 
   return (
@@ -117,11 +117,10 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
         aria-label={copy.menu}
-        className={`fixed inset-x-0 top-0 z-50 bg-[linear-gradient(180deg,rgba(0,0,0,.82)_0%,rgba(0,0,0,.5)_62%,transparent_100%)] transition-[translate] duration-300 focus-within:translate-y-0 ${hideOnPhone ? "max-lg:-translate-y-full" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color] duration-300 ${isLight ? "bg-folha" : "bg-sala"} focus-within:translate-y-0 ${hideOnPhone ? "max-lg:-translate-y-full" : ""}`}
       >
-        <span aria-hidden="true" className={`absolute inset-0 -z-10 bg-sala transition-opacity duration-300 ${isOverReel ? "opacity-0" : "opacity-100"}`} />
         <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
-          <Link href="/" className="text-base font-semibold uppercase tracking-[-0.02em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade">
+          <Link href="/" className={`text-base font-semibold uppercase tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isLight ? "text-black" : "text-white"}`}>
             Enzo Guerreiro
           </Link>
           <div className="hidden items-center gap-8 min-[1120px]:flex">
@@ -142,17 +141,17 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-            <LanguageToggle />
+            <LanguageToggle tone={isLight ? "light" : "dark"} />
           </div>
           <div className="flex items-center gap-2 min-[1120px]:hidden">
-            <LanguageToggle />
+            <LanguageToggle tone={isLight ? "light" : "dark"} />
             <button
               type="button"
               aria-label={isDrawerOpen ? copy.close : copy.open}
               aria-expanded={isDrawerOpen}
               aria-controls="mobile-menu"
               onClick={() => setIsDrawerOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
+              className={`inline-flex h-11 w-11 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isLight ? "text-black" : "text-white"}`}
             >
               {isDrawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

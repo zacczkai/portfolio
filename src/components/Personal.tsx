@@ -1,0 +1,64 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { useInView } from "framer-motion";
+import { ViewTransition, useRef, type CSSProperties } from "react";
+import ProjectPreview from "@/components/ProjectPreview";
+import CinemaReel from "@/components/reel/CinemaReel";
+import { useLanguage } from "@/context/LanguageContext";
+import { personalVerticals, type VideoProject } from "@/data/projects";
+import { uiCopy } from "@/data/ui-copy";
+
+export default function Personal() {
+  const { lang } = useLanguage();
+  const copy = uiCopy[lang].personal;
+
+  return (
+    <section id="pessoal" data-tone="dark" aria-labelledby="pessoal-title" className="bg-sala text-projetor">
+      <header className="mx-auto grid max-w-[1600px] gap-6 px-5 pb-10 pt-28 sm:px-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,.7fr)] lg:items-end lg:gap-12 lg:px-12 lg:pb-14 lg:pt-36 xl:px-16">
+        <h2 id="pessoal-title" className="type-display max-w-[12ch] text-balance text-[clamp(3.5rem,9vw,10rem)]">{copy.title}</h2>
+        <p className="max-w-[46ch] text-pretty text-lg leading-relaxed text-projetor/80 lg:pb-2 lg:text-xl">{copy.description}</p>
+      </header>
+      <CinemaReel />
+      {personalVerticals.map((project) => <VerticalPiece key={project.id} project={project} />)}
+    </section>
+  );
+}
+
+function VerticalPiece({ project }: { project: VideoProject }) {
+  const { lang } = useLanguage();
+  const copy = uiCopy[lang].personal;
+  const projectCopy = project.copy[lang];
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { amount: 0.5 });
+  const style = project.grade ? ({ "--grade": project.grade } as CSSProperties) : undefined;
+
+  return (
+    <article ref={ref} style={style} className="mx-auto flex max-w-[1600px] flex-col items-center gap-8 px-5 py-20 sm:px-8 md:flex-row md:justify-center md:gap-16 lg:py-28">
+      <div className="aspect-[9/16] w-full max-w-[min(24rem,calc((100svh-8rem)*9/16))] shrink-0 md:w-[24rem]">
+        <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
+          <ProjectPreview
+            project={project}
+            language={lang}
+            width={720}
+            sizes="(max-width: 767px) 100vw, 24rem"
+            label={projectCopy.title}
+            className="h-full w-full"
+            playing={isInView}
+          />
+        </ViewTransition>
+      </div>
+      <div className="max-w-[40ch]">
+        <h3 className="type-display text-balance text-[clamp(2.5rem,5vw,5rem)]">{projectCopy.shortTitle}</h3>
+        <p className="mt-4 text-pretty text-lg leading-snug text-projetor/80">{projectCopy.summary}</p>
+        <Link
+          href={`/projetos/${project.slug}`}
+          className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-grade decoration-2 underline-offset-4 hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
+        >
+          {copy.open}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
+}

@@ -9,7 +9,7 @@ export default function PhotosTeaser() {
   const copy = uiCopy[lang].photos;
 
   return (
-    <section id="fotos" className="fotos-teaser" aria-labelledby="fotos-teaser-title">
+    <section id="fotos" data-tone="light" className="fotos-teaser" aria-labelledby="fotos-teaser-title">
       <div className="mx-auto max-w-[1600px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36 xl:px-16">
         <h2 id="fotos-teaser-title">{copy.teaserTitle}</h2>
         <p>{copy.teaserBody}</p>

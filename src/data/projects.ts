@@ -368,36 +368,40 @@ export const projects: readonly Project[] = [
   },
   {
     id: "dc2",
-    slug: "dia-dos-pais-composicao-profundidade",
+    slug: "dia-do-servidor-publico",
     discipline: "design",
     context: "institutional",
-    year: "2025",
+    year: "2026",
     homePlacement: { section: "design-showcase", order: 5 },
-    roles: ["Direção de arte", "Design", "Tratamento de imagem"],
-    tools: ["Photoshop", "Illustrator"],
+    roles: ["Direção de arte", "Design"],
+    tools: ["Photoshop"],
     copy: {
       pt: {
-        title: "Dia dos Pais: Composição e Profundidade",
-        shortTitle: "Dia dos Pais",
-        summary: "Recortes, planos e tipografia constroem uma peça institucional acolhedora.",
+        title: "Dia do Servidor Público",
+        shortTitle: "Dia do Servidor Público",
+        summary: "Uma homenagem da DF-Previcom a quem move o DF.",
         description: [
-          "Máscaras de recorte na tipografia e separação de planos criam profundidade sem perder clareza.",
-          "O resultado é uma peça limpa e equilibrada que preserva uma sensação de acolhimento.",
+          "Peça produzida no Photoshop em 2026 para o Dia do Servidor Público, celebrado em 28 de outubro.",
+          "Apliquei texturas na composição. A ilustração é do Freepik.",
+          "Os cobogós em verde, atrás da ilustração, são uma marca de Brasília e buscam representar os servidores da cidade, já que a entidade em que eu trabalho é voltada a eles.",
+          "Os dois gradientes da peça buscam simbolizar movimento, sem que um brigue visualmente com o outro.",
         ],
       },
       en: {
-        title: "Father’s Day: Composition and Depth",
-        shortTitle: "Father’s Day",
-        summary: "Clipping, layering and typography create a warm institutional piece.",
+        title: "Public Servant Day",
+        shortTitle: "Public Servant Day",
+        summary: "A DF-Previcom tribute to the people who keep the Federal District moving.",
         description: [
-          "Typographic clipping masks and clear separation between planes create depth without sacrificing clarity.",
-          "The result is a clean, balanced piece with a warm institutional tone.",
+          "Artwork made in Photoshop in 2026 for Brazil’s Public Servant Day, October 28.",
+          "I applied textures to the composition. The illustration is from Freepik.",
+          "The green cobogós (hollow blocks) behind the illustration are a Brasília landmark and stand for the city’s public servants, the audience of the institution I work for.",
+          "The two gradients in the piece suggest movement without visually competing with each other.",
         ],
       },
     },
     media: {
       kind: "image",
-      image: image("/images/dia-dos-pais-noise.png", "Peça institucional de Dia dos Pais", "Institutional Father’s Day artwork"),
+      image: image("/images/dia-do-servidor-publico.webp", "Peça do Dia do Servidor Público com três servidores ilustrados", "Public Servant Day artwork with three illustrated public servants"),
     },
   },
   {
@@ -548,17 +552,23 @@ export const featuredProjects = projects
   .filter((project) => project.homePlacement?.section === "motion-featured")
   .sort((a, b) => (a.homePlacement?.order ?? 0) - (b.homePlacement?.order ?? 0));
 
-const isLandscapeVideo = (project: Project): project is VideoProject =>
-  project.media.kind === "video" && project.media.orientation === "landscape";
+export const institutionalProjects = projects.filter((project) => project.context === "institutional");
+export const personalProjects = projects.filter((project) => project.context === "authorial");
+
+const isVideo = (project: Project): project is VideoProject => project.media.kind === "video";
 
 export const reelProjects: readonly VideoProject[] = [
-  ...featuredProjects,
-  ...projects.filter((project) => !project.homePlacement),
-].filter(isLandscapeVideo);
+  ...featuredProjects.filter((project) => project.context === "authorial"),
+  ...personalProjects.filter((project) => !project.homePlacement),
+]
+  .filter(isVideo)
+  .filter((project) => project.media.orientation === "landscape");
 
-export const verticalProjects: readonly VideoProject[] = projects.filter(
-  (project): project is VideoProject => project.media.kind === "video" && project.media.orientation === "portrait",
-);
+export const personalVerticals: readonly VideoProject[] = personalProjects
+  .filter(isVideo)
+  .filter((project) => project.media.orientation === "portrait");
+
+export const institutionalVideos: readonly VideoProject[] = institutionalProjects.filter(isVideo);
 
 export const designProjects = projects
   .filter((project) => project.homePlacement?.section === "design-showcase")
@@ -573,10 +583,12 @@ export function getProjectBySlug(slug: string) {
 }
 
 export function getAdjacentProjects(slug: string) {
-  const currentIndex = projects.findIndex((project) => project.slug === slug);
-  if (currentIndex === -1) return undefined;
+  const current = getProjectBySlug(slug);
+  if (!current) return undefined;
+  const siblings = projects.filter((project) => project.context === current.context);
+  const currentIndex = siblings.indexOf(current);
   return {
-    previous: projects[(currentIndex - 1 + projects.length) % projects.length],
-    next: projects[(currentIndex + 1) % projects.length],
+    previous: siblings[(currentIndex - 1 + siblings.length) % siblings.length],
+    next: siblings[(currentIndex + 1) % siblings.length],
   };
 }

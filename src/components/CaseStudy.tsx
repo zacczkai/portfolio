@@ -23,7 +23,7 @@ export default function CaseStudy({ project, previous, next }: CaseStudyProps) {
   const copy = project.copy[lang];
   const labels = uiCopy[lang].case;
   const style = project.grade ? ({ "--grade": project.grade } as CSSProperties) : undefined;
-  const backHref = project.discipline === "design" ? "/#design" : "/#trabalhos";
+  const backHref = project.context === "institutional" ? "/#institucional" : "/#pessoal";
 
   return (
     <main style={style} className="min-h-screen bg-sala text-projetor">
@@ -106,7 +106,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
   return (
     <div className="bg-mesa px-[var(--stage-gutter)] pb-8 pt-24">
       <figure className="case-media-artwork relative m-0 mx-auto overflow-hidden">
-        <Image src={media.image.src} alt={media.image.alt[language]} fill priority sizes="(max-width: 1023px) calc(100vw - 40px), 960px" className="object-contain" />
+        <Image src={media.image.src} alt={media.image.alt[language]} fill priority quality={95} sizes="(max-width: 1023px) calc(100vw - 40px), 960px" className="object-contain" />
       </figure>
     </div>
   );

@@ -8,6 +8,7 @@ import ProjectPreview from "@/components/ProjectPreview";
 import { useLanguage } from "@/context/LanguageContext";
 import { institutionalVideos } from "@/data/projects";
 import { uiCopy } from "@/data/ui-copy";
+import { localizePath } from "@/lib/routes";
 
 export default function InstitutionalMotion() {
   const { lang } = useLanguage();
@@ -64,7 +65,7 @@ export default function InstitutionalMotion() {
                 </ViewTransition>
               </div>
               <Link
-                href={`/projetos/${project.slug}`}
+                href={localizePath(lang, `/projetos/${project.slug}`)}
                 aria-label={`${copy.open}: ${projectCopy.title}`}
                 className="mt-3 flex min-h-11 items-start justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mata"
               >

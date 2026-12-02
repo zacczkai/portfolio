@@ -9,6 +9,7 @@ import { getCloudinaryPosterUrl, getCloudinaryPreviewUrl, getResponsivePosterWid
 import { getPreviewRecovery } from "@/lib/media-policy";
 import { useStaticMedia } from "@/hooks/useStaticMedia";
 import { useViewportWidth } from "@/hooks/useViewportWidth";
+import { localizePath } from "@/lib/routes";
 
 const ACTIVE_PREVIEW_EVENT = "portfolio:preview-active";
 const MAX_PREVIEW_WIDTH = 1920;
@@ -205,7 +206,7 @@ export default function ProjectPreview({
   return (
     <Link
       ref={frameRef}
-      href={`/projetos/${project.slug}`}
+      href={localizePath(language, `/projetos/${project.slug}`)}
       aria-label={label ?? copy.title}
       aria-hidden={isControlled || undefined}
       tabIndex={isControlled ? -1 : undefined}

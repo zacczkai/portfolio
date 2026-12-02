@@ -7,6 +7,7 @@ import ProjectCarousel from "@/components/ProjectCarousel";
 import { designProjects } from "@/data/projects";
 import { uiCopy } from "@/data/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
+import { localizePath } from "@/lib/routes";
 
 const GUTTER = "mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16";
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sala focus-visible:ring-offset-2 focus-visible:ring-offset-mesa";
@@ -36,7 +37,7 @@ export default function DesignShowcase() {
                 <p className="mt-0.5 text-sm text-black/60">{copy.carouselLabel}, {project.media.images.length} {copy.slideUnit}.</p>
               </div>
               <Link
-                href={`/projetos/${project.slug}`}
+                href={localizePath(lang, `/projetos/${project.slug}`)}
                 className={`inline-flex min-h-11 w-fit items-center gap-2 font-semibold underline decoration-2 underline-offset-4 ${FOCUS}`}
               >
                 {copy.open}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -62,7 +63,7 @@ export default function DesignShowcase() {
               if (project.media.kind !== "image") return null;
               return (
                 <article key={project.id}>
-                  <Link href={`/projetos/${project.slug}`} className={`group block ${FOCUS}`}>
+                  <Link href={localizePath(lang, `/projetos/${project.slug}`)} className={`group block ${FOCUS}`}>
                     <div className="relative aspect-[4/5] overflow-hidden">
                       <Image
                         src={project.media.image.src}

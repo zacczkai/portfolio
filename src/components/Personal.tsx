@@ -5,10 +5,12 @@ import { ArrowUpRight } from "lucide-react";
 import { useInView } from "framer-motion";
 import { ViewTransition, useRef, type CSSProperties } from "react";
 import ProjectPreview from "@/components/ProjectPreview";
+import ValiaFeature from "@/components/ValiaFeature";
 import CinemaReel from "@/components/reel/CinemaReel";
 import { useLanguage } from "@/context/LanguageContext";
 import { personalVerticals, type VideoProject } from "@/data/projects";
 import { uiCopy } from "@/data/ui-copy";
+import { localizePath } from "@/lib/routes";
 
 export default function Personal() {
   const { lang } = useLanguage();
@@ -20,6 +22,7 @@ export default function Personal() {
         <h2 id="pessoal-title" className="type-display max-w-[12ch] text-balance text-[clamp(3.5rem,9vw,10rem)]">{copy.title}</h2>
         <p className="max-w-[46ch] text-pretty text-lg leading-relaxed text-projetor/80 lg:pb-2 lg:text-xl">{copy.description}</p>
       </header>
+      <ValiaFeature />
       <CinemaReel />
       {personalVerticals.map((project) => <VerticalPiece key={project.id} project={project} />)}
     </section>
@@ -53,7 +56,7 @@ function VerticalPiece({ project }: { project: VideoProject }) {
         <h3 className="type-display text-balance text-[clamp(2.5rem,5vw,5rem)]">{projectCopy.shortTitle}</h3>
         <p className="mt-4 text-pretty text-lg leading-snug text-projetor/80">{projectCopy.summary}</p>
         <Link
-          href={`/projetos/${project.slug}`}
+          href={localizePath(lang, `/projetos/${project.slug}`)}
           className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-grade decoration-2 underline-offset-4 hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
         >
           {copy.open}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />

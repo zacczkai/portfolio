@@ -10,12 +10,18 @@ import { getProjectCover } from "@/lib/project-cover";
 const GUTTER = "px-5 sm:px-8 lg:px-12 xl:px-16";
 const BUTTON = "inline-flex min-h-12 items-center gap-3 px-5 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mata focus-visible:ring-offset-2 focus-visible:ring-offset-folha";
 
+const RESUMES = {
+  pt: { href: "/curriculo-enzo-guerreiro.pdf", fileName: "Curriculo-Enzo-Guerreiro.pdf" },
+  en: { href: "/resume-enzo-guerreiro.pdf", fileName: "Resume-Enzo-Guerreiro.pdf" },
+};
+
 export default function Hero() {
   const { lang } = useLanguage();
   const copy = uiCopy[lang].hero;
+  const otherLanguage = lang === "pt" ? "en" : "pt";
 
   return (
-    <section id="inicio" data-tone="light" className="flex min-h-svh flex-col bg-folha pt-16 text-black">
+    <section id="inicio" data-tone="light" className="flex min-h-svh flex-col bg-folha pt-16 text-black lg:pt-20">
       <h1 className={`hero-name ${GUTTER} mt-4 font-bold uppercase leading-[0.8] [font-stretch:75%]`}>
         Enzo <br className="sm:hidden" />Guerreiro
       </h1>
@@ -29,12 +35,20 @@ export default function Hero() {
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#contato" className={`${BUTTON} bg-black text-white hover:bg-mata`}>{copy.contactCta}</a>
             <a
-              href="/curriculo-enzo-guerreiro.pdf"
-              download="Curriculo-Enzo-Guerreiro.pdf"
+              href={RESUMES[lang].href}
+              download={RESUMES[lang].fileName}
               className={`${BUTTON} border border-black/30 hover:border-black`}
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               {copy.downloadCv}
+            </a>
+            <a
+              href={RESUMES[otherLanguage].href}
+              download={RESUMES[otherLanguage].fileName}
+              hrefLang={otherLanguage}
+              className="inline-flex min-h-12 items-center sm:px-2 text-base underline decoration-black/40 underline-offset-4 hover:decoration-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mata"
+            >
+              {copy.downloadOtherCv}
             </a>
           </div>
         </div>

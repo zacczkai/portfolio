@@ -142,20 +142,20 @@ test("places diptych halves on opposite sides", () => {
 });
 
 test("links the home page and menu to the photo portfolio without loading its data", async () => {
-  const page = await read("src/app/page.tsx");
+  const page = await read("src/components/HomePage.tsx");
   const navbar = await read("src/components/Navbar.tsx");
   const teaser = await read("src/components/photos/PhotosTeaser.tsx");
 
   assert.match(page, /<PhotosTeaser \/>\s*<Contact \/>/);
-  assert.match(navbar, /href: "\/fotos"/);
-  assert.match(teaser, /href="\/fotos"/);
+  assert.match(navbar, /href: localizePath\(lang, "\/fotos"\)/);
+  assert.match(teaser, /href=\{localizePath\(lang, "\/fotos"\)\}/);
   for (const source of [page, navbar, teaser]) assert.doesNotMatch(source, /data\/photos/);
 });
 
 test("keeps Cloudinary credentials out of the application code", async () => {
   const script = await read("scripts/sync-photos.mjs");
   assert.match(script, /process\.env\[name\]/);
-  for (const file of ["src/lib/cloudinary.ts", "src/data/photos.ts", "src/app/fotos/page.tsx", "src/app/fotos/[captacao]/page.tsx"]) {
+  for (const file of ["src/lib/cloudinary.ts", "src/data/photos.ts", "src/app/(pt)/fotos/page.tsx", "src/app/(pt)/fotos/[captacao]/page.tsx", "src/app/en/photos/page.tsx", "src/app/en/photos/[shoot]/page.tsx"]) {
     assert.doesNotMatch(await read(file), /API_(KEY|SECRET)/);
   }
 });

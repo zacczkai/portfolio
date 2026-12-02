@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 
 test("keeps the language control owned by the responsive navbar", async () => {
-  const page = await read("src/app/page.tsx");
+  const page = await read("src/components/HomePage.tsx");
   const navbar = await read("src/components/Navbar.tsx");
 
   assert.equal((page.match(/<LanguageToggle\s*\/?/g) ?? []).length, 0);
@@ -14,7 +14,7 @@ test("keeps the language control owned by the responsive navbar", async () => {
 
 test("exposes keyboard-accessible navigation without the old project dialog", async () => {
   const navbar = await read("src/components/Navbar.tsx");
-  const page = await read("src/app/page.tsx");
+  const page = await read("src/components/HomePage.tsx");
 
   assert.match(navbar, /aria-label=\{copy\.menu\}/);
   assert.match(navbar, /aria-expanded=\{isDrawerOpen\}/);
@@ -26,7 +26,7 @@ test("exposes keyboard-accessible navigation without the old project dialog", as
 
 test("keeps preview video and static project route accessibility contracts", async () => {
   const preview = await read("src/components/ProjectPreview.tsx");
-  const route = await read("src/app/projetos/[slug]/page.tsx");
+  const route = await read("src/app/(pt)/projetos/[slug]/page.tsx");
 
   assert.match(preview, /muted/);
   assert.match(preview, /loop/);
@@ -40,7 +40,7 @@ test("keeps preview video and static project route accessibility contracts", asy
 });
 
 test("presents the author first, then institutional and personal work apart", async () => {
-  const page = await read("src/app/page.tsx");
+  const page = await read("src/components/HomePage.tsx");
   const navbar = await read("src/components/Navbar.tsx");
   const institutional = await read("src/components/Institutional.tsx");
 

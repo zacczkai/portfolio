@@ -7,6 +7,7 @@ import { ViewTransition } from "react";
 import ProjectPreview from "@/components/ProjectPreview";
 import type { Language, VideoProject } from "@/data/projects";
 import { getProjectLabel, localizeRole } from "@/data/ui-copy";
+import { localizePath } from "@/lib/routes";
 
 interface ReelTakeProps {
   project: VideoProject;
@@ -72,7 +73,7 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
         <motion.div className="reel-detail flex items-center gap-5" style={{ opacity: detailOpacity, y: detailY }}>
           {project.highlight && <p className="text-sm font-semibold text-grade">{project.highlight[language]}</p>}
           <Link
-            href={`/projetos/${project.slug}`}
+            href={localizePath(language, `/projetos/${project.slug}`)}
             className="pointer-events-auto inline-flex min-h-11 shrink-0 items-center gap-2 text-base font-semibold text-projetor underline decoration-grade decoration-2 underline-offset-4 transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
           >
             {viewLabel}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  experimental: { globalNotFound: true },
   images: {
     qualities: [75, 95],
     remotePatterns: [

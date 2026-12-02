@@ -95,12 +95,12 @@ test("provides circular previous and next case navigation inside one context", (
   assert.equal(getAdjacentProjects("projeto-inexistente"), undefined);
 });
 
-test("preserves the complete 13-project portfolio with localized serializable media", () => {
-  assert.equal(projects.length, 13);
+test("preserves the complete 16-project portfolio with localized serializable media", () => {
+  assert.equal(projects.length, 16);
   assert.equal(projects.filter((project) => project.discipline === "motion").length, 7);
-  assert.equal(projects.filter((project) => project.discipline === "design").length, 6);
-  assert.equal(projects.filter((project) => project.context === "authorial").length, 4);
-  assert.equal(projects.filter((project) => project.context === "institutional").length, 9);
+  assert.equal(projects.filter((project) => project.discipline === "design").length, 8);
+  assert.equal(projects.filter((project) => project.context === "authorial").length, 5);
+  assert.equal(projects.filter((project) => project.context === "institutional").length, 11);
 
   for (const project of projects) {
     assert.ok(project.copy.pt.title);
@@ -108,6 +108,23 @@ test("preserves the complete 13-project portfolio with localized serializable me
     assert.ok(project.copy.pt.description.length > 0);
     assert.ok(project.copy.en.description.length > 0);
     assert.doesNotThrow(() => JSON.stringify(project));
+  }
+});
+
+test("keeps every case section bilingual, with sized images and valid links", () => {
+  const withSections = projects.filter((project) => project.sections);
+  assert.deepEqual(withSections.map((project) => project.slug), ["nova-identidade-df-previcom", "valia-investimentos"]);
+  for (const section of withSections.flatMap((project) => project.sections)) {
+    assert.ok(section.title.pt && section.title.en);
+    assert.equal(section.body.pt.length, section.body.en.length);
+    if (section.link) assert.ok(getProjectBySlug(section.link.slug));
+    for (const block of section.blocks ?? []) {
+      if (block.kind === "colors") {
+        for (const color of block.groups.flatMap((group) => group.colors)) assert.match(color, /^#[0-9A-F]{6}$/);
+      } else {
+        for (const { size, alt } of block.images) assert.ok(size.width && size.height && alt.pt && alt.en);
+      }
+    }
   }
 });
 

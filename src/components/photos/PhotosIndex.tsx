@@ -11,6 +11,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import type { Photo, PhotoShoot } from "@/data/photos";
 import { uiCopy } from "@/data/ui-copy";
 import { usePhotoMode } from "@/hooks/usePhotoMode";
+import { localizePath } from "@/lib/routes";
 
 interface PhotosIndexProps {
   shoots: readonly PhotoShoot[];
@@ -24,7 +25,7 @@ export default function PhotosIndex({ shoots, loosePhotos }: PhotosIndexProps) {
   const [enlarged, setEnlarged] = useState<{ photos: readonly Photo[]; index: number } | null>(null);
 
   const items = useMemo<RingItem[]>(() => shoots.flatMap((shoot, step): RingItem[] => {
-    const shared = { side: 0 as const, label: shoot.title[lang], href: `/fotos/${shoot.slug}` };
+    const shared = { side: 0 as const, label: shoot.title[lang], href: localizePath(lang, `/fotos/${shoot.slug}`) };
     const extra = shoot.steps[1]?.[0];
     const cover = { ...shared, key: `${shoot.slug}-capa`, photo: shoot.cover, step };
     return extra ? [cover, { ...shared, key: `${shoot.slug}-extra`, photo: extra, step: null }] : [cover];
@@ -37,7 +38,7 @@ export default function PhotosIndex({ shoots, loosePhotos }: PhotosIndexProps) {
       count: `${shoot.photos.length} ${copy.count}`,
       photos: shoot.photos,
       coverId: shoot.cover.id,
-      href: canSwitch ? `/fotos/${shoot.slug}` : undefined,
+      href: canSwitch ? localizePath(lang, `/fotos/${shoot.slug}`) : undefined,
       linkLabel: copy.openSequence,
     })),
     {
@@ -66,7 +67,7 @@ export default function PhotosIndex({ shoots, loosePhotos }: PhotosIndexProps) {
             <>
               <h2><ShootTitle shoot={shoots[step]} language={lang} /></h2>
               <p>{shoots[step].photos.length} {copy.count}</p>
-              <Link href={`/fotos/${shoots[step].slug}`}>{copy.open}</Link>
+              <Link href={localizePath(lang, `/fotos/${shoots[step].slug}`)}>{copy.open}</Link>
             </>
           )}
         />

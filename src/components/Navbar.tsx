@@ -2,26 +2,50 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ShutterLink } from "@/components/photos/Shutter";
 import LanguageToggle from "@/components/LanguageToggle";
 import { uiCopy } from "@/data/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { localizePath, stripLanguage } from "@/lib/routes";
+
+const SECTION_IDS = ["institucional", "pessoal", "sobre", "fotos", "contato"];
+const READING_LINE = 0.4;
+
+/** Playhead position in clips: 0 is the start of the first section, 1 the start of the second, and so on. */
+function getPlayheadPosition() {
+  const isAtEnd = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2;
+  if (isAtEnd) return SECTION_IDS.length;
+  const line = window.innerHeight * READING_LINE;
+  return SECTION_IDS.reduce((position, id, index) => {
+    const rect = document.getElementById(id)?.getBoundingClientRect();
+    if (!rect || rect.top > line) return position;
+    return index + Math.min(1, (line - rect.top) / rect.height);
+  }, 0);
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const { lang } = useLanguage();
   const copy = uiCopy[lang].nav;
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [activeSection, setActiveSection] = useState("");
-  const [isOverLight, setIsOverLight] = useState(pathname === "/");
+  const [isOverLight, setIsOverLight] = useState(stripLanguage(pathname) === "/");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
-  const { scrollY } = useScroll();
+  const [isCompact, setIsCompact] = useState(false);
+  const [isPastHeroName, setIsPastHeroName] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
+  const target = useMotionValue(0);
+  const spring = useSpring(target, { stiffness: 260, damping: 42 });
+  const position = reduceMotion ? target : spring;
+  const playheadX = useTransform(position, (value) => `${(value / SECTION_IDS.length) * 100}%`);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const isHome = pathname === "/";
+  const isHome = stripLanguage(pathname) === "/";
   const isLight = isHome && isOverLight;
   // the reel needs the whole phone screen while it plays
   const hideOnPhone = isHome && activeSection === "pessoal" && isScrollingDown && !isDrawerOpen;
@@ -33,13 +57,17 @@ export default function Navbar() {
         const { top, bottom } = section.getBoundingClientRect();
         return top <= y && bottom > y;
       });
+    const next = getPlayheadPosition();
     setIsOverLight(sectionAt(32)?.dataset.tone === "light");
-    setActiveSection(sectionAt(window.innerHeight * 0.4)?.id ?? "");
-  }, []);
+    setActiveSection(next === SECTION_IDS.length ? "contato" : sectionAt(window.innerHeight * READING_LINE)?.id ?? "");
+    setIsPastHeroName((document.querySelector(".hero-name")?.getBoundingClientRect().bottom ?? 0) < 72);
+    target.set(next);
+  }, [target]);
 
   useMotionValueEvent(scrollY, "change", (current) => {
     const previous = scrollY.getPrevious() ?? current;
     if (Math.abs(current - previous) > 2) setIsScrollingDown(current > previous);
+    setIsCompact(current > 24);
     if (isHome) readSections();
   });
 
@@ -48,16 +76,20 @@ export default function Navbar() {
       { id: "institucional", label: copy.institutional },
       { id: "pessoal", label: copy.personal },
       { id: "sobre", label: copy.about },
-      { id: "fotos", label: copy.photos, href: "/fotos" },
+      { id: "fotos", label: copy.photos, href: localizePath(lang, "/fotos") },
       { id: "contato", label: copy.contact },
     ],
-    [copy],
+    [copy, lang],
   );
 
   useEffect(() => {
     if (!isHome) return;
     const frame = requestAnimationFrame(readSections);
-    return () => cancelAnimationFrame(frame);
+    window.addEventListener("resize", readSections);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", readSections);
+    };
   }, [isHome, readSections]);
 
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
@@ -103,11 +135,11 @@ export default function Navbar() {
     };
   }, [closeDrawer, isDrawerOpen]);
 
-  const hrefFor = ({ id, href }: { id: string; href?: string }) => href ?? (isHome ? `#${id}` : `/#${id}`);
+  const hrefFor = ({ id, href }: { id: string; href?: string }) => href ?? (isHome ? `#${id}` : localizePath(lang, `/#${id}`));
 
-  const idleLink = isLight ? "border-transparent text-black/70 hover:text-black" : "border-transparent text-projetor/75 hover:text-white";
-  const activeLink = isLight ? "border-black text-black" : "border-projetor text-white";
-  const sectionLinkClass = (id: string) => `inline-flex min-h-11 items-center border-b text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isHome && activeSection === id ? activeLink : idleLink}`;
+  const hasPlayhead = isHome && SECTION_IDS.includes(activeSection);
+  const showName = !isHome || isPastHeroName;
+  const clipClass = (id: string) => `nav-clip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-current ${isHome && activeSection === id ? "is-active" : ""}`;
   const drawerLinkClass = "type-display flex min-h-20 items-center text-4xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade";
 
   return (
@@ -117,30 +149,37 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
         aria-label={copy.menu}
-        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color] duration-300 ${isLight ? "bg-folha" : "bg-sala"} focus-within:translate-y-0 ${hideOnPhone ? "max-lg:-translate-y-full" : ""}`}
+        className={`nav-bar fixed inset-x-0 top-0 z-50 ${isLight ? "text-black" : "text-white"} ${hideOnPhone ? "max-lg:-translate-y-full" : ""}`}
+        data-over={isLight ? "light" : "dark"}
       >
-        <div className="mx-auto flex h-16 max-w-[1920px] items-center justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
-          <Link href="/" className={`text-base font-semibold uppercase tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isLight ? "text-black" : "text-white"}`}>
-            Enzo Guerreiro
+        <span className="nav-curtain" aria-hidden="true" />
+        <div className={`relative flex items-center justify-between gap-8 px-5 transition-[height] duration-300 sm:px-8 lg:px-12 xl:px-16 ${isCompact ? "h-14" : "h-16 lg:h-20"}`}>
+          <Link href={localizePath(lang, "/")} aria-label="Enzo Guerreiro" data-show={showName ? "name" : "role"} className="nav-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current">
+            <span className="nav-brand-role" aria-hidden="true">{copy.role}</span>
+            <span className="nav-brand-name" aria-hidden="true">Enzo Guerreiro</span>
           </Link>
-          <div className="hidden items-center gap-8 min-[1120px]:flex">
-            <ul className="flex items-center gap-6 xl:gap-8">
-              {links.map((link) => (
-                <li key={link.id}>
-                  {link.href ? (
-                    <ShutterLink href={link.href} className={sectionLinkClass(link.id)}>{link.label}</ShutterLink>
-                  ) : (
-                    <a
-                      href={hrefFor(link)}
-                      aria-current={isHome && activeSection === link.id ? "page" : undefined}
-                      className={sectionLinkClass(link.id)}
-                    >
-                      {link.label}
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
+          <div className="hidden h-full items-center gap-8 min-[1120px]:flex">
+            <div className="relative h-full">
+              <ul className="nav-track">
+                {links.map((link, index) => (
+                  <li key={link.id}>
+                    {link.href ? (
+                      <ShutterLink href={link.href} className={clipClass(link.id)}>{link.label}</ShutterLink>
+                    ) : (
+                      <a
+                        href={hrefFor(link)}
+                        aria-current={isHome && activeSection === link.id ? "page" : undefined}
+                        className={clipClass(link.id)}
+                      >
+                        {link.label}
+                      </a>
+                    )}
+                    {isHome && <ClipProgress index={index} position={position} />}
+                  </li>
+                ))}
+              </ul>
+              {isHome && <Playhead x={playheadX} isVisible={hasPlayhead} />}
+            </div>
             <LanguageToggle tone={isLight ? "light" : "dark"} />
           </div>
           <div className="flex items-center gap-2 min-[1120px]:hidden">
@@ -151,12 +190,20 @@ export default function Navbar() {
               aria-expanded={isDrawerOpen}
               aria-controls="mobile-menu"
               onClick={() => setIsDrawerOpen((open) => !open)}
-              className={`inline-flex h-11 w-11 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade ${isLight ? "text-black" : "text-white"}`}
+              className={`inline-flex h-11 w-11 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${isLight ? "text-black" : "text-white"}`}
             >
               {isDrawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
+        {isHome ? (
+          <div className="nav-rail" aria-hidden="true">
+            {SECTION_IDS.map((id, index) => <span key={id} className="nav-rail-clip"><ClipProgress index={index} position={position} /></span>)}
+            <Playhead x={playheadX} isVisible={hasPlayhead} />
+          </div>
+        ) : (
+          <motion.span className="nav-page-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+        )}
       </motion.nav>
 
       <AnimatePresence>
@@ -211,5 +258,18 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function ClipProgress({ index, position }: { index: number; position: MotionValue<number> }) {
+  const scaleX = useTransform(position, [index, index + 1], [0, 1]);
+  return <motion.span className="nav-clip-progress" style={{ scaleX }} aria-hidden="true" />;
+}
+
+function Playhead({ x, isVisible }: { x: MotionValue<string>; isVisible: boolean }) {
+  return (
+    <motion.span className="nav-playhead" style={{ x }} data-visible={isVisible || undefined} aria-hidden="true">
+      <span />
+    </motion.span>
   );
 }

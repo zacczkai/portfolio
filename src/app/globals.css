@@ -346,3 +346,200 @@ body {
   outline: 2px solid #000000;
   outline-offset: 4px;
 }
+
+/* Navigation as an editing timeline: each link is a clip, the playhead follows the scroll. */
+.nav-bar {
+  background: var(--folha);
+  transition: translate 300ms ease, color 300ms ease;
+}
+
+.nav-bar:focus-within {
+  translate: 0 0;
+}
+
+.nav-curtain {
+  position: absolute;
+  inset: 0;
+  background: var(--sala);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-bar[data-over="dark"] .nav-curtain {
+  clip-path: inset(0);
+}
+
+.nav-brand {
+  display: grid;
+  overflow: hidden;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  white-space: nowrap;
+}
+
+.nav-brand > span {
+  grid-area: 1 / 1;
+  transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1), font-stretch 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-brand-role {
+  font-size: 0.9375rem;
+}
+
+.nav-brand-name {
+  font-stretch: 75%;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nav-brand[data-show="role"] .nav-brand-name {
+  translate: 0 110%;
+  font-stretch: 125%;
+}
+
+.nav-brand[data-show="name"] .nav-brand-role {
+  translate: 0 -110%;
+}
+
+.nav-track {
+  display: grid;
+  grid-auto-columns: 8.25rem;
+  grid-auto-flow: column;
+  height: 100%;
+}
+
+.nav-track li {
+  position: relative;
+  border-left: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.nav-track li:last-child {
+  border-right: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.nav-clip {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 0.875rem;
+  font-size: 0.9375rem;
+  font-stretch: 85%;
+  font-weight: 500;
+  opacity: 0.75;
+  transition: font-stretch 450ms cubic-bezier(0.16, 1, 0.3, 1), font-weight 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease, background-color 200ms ease;
+}
+
+.nav-clip:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  opacity: 1;
+}
+
+.nav-clip.is-active {
+  font-stretch: 110%;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.nav-track li::after,
+.nav-rail-clip {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.nav-track li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.nav-clip-progress {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 3px;
+  background: var(--mata);
+  transform-origin: left;
+  transition: background-color 300ms ease;
+}
+
+.nav-bar[data-over="dark"] .nav-clip-progress {
+  background: var(--projetor);
+}
+
+.nav-playhead {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+
+.nav-playhead[data-visible] {
+  opacity: 1;
+}
+
+.nav-playhead > span {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: currentColor;
+}
+
+.nav-playhead > span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%);
+}
+
+.nav-rail {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  height: 3px;
+}
+
+@media (min-width: 1120px) {
+  .nav-rail {
+    display: none;
+  }
+}
+
+.nav-rail-clip {
+  position: relative;
+}
+
+.nav-rail .nav-playhead > span {
+  top: -6px;
+}
+
+.nav-rail .nav-playhead > span::before {
+  display: none;
+}
+
+.nav-page-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--grade);
+  transform-origin: left;
+}
+
+.language-prompt {
+  animation: language-prompt-in 500ms 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes language-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}

@@ -7,10 +7,13 @@ import { ViewTransition, type CSSProperties } from "react";
 import type { Language, Project } from "@/data/projects";
 import { getProjectLabel, localizeRole, uiCopy } from "@/data/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
+import CaseSections from "@/components/CaseSections";
 import CaseVideoPlayer from "@/components/CaseVideoPlayer";
 import Contact from "@/components/Contact";
 import Navbar from "@/components/Navbar";
+import PhotoRow from "@/components/PhotoRow";
 import ProjectCarousel from "@/components/ProjectCarousel";
+import { localizePath } from "@/lib/routes";
 
 interface CaseStudyProps {
   project: Project;
@@ -23,7 +26,7 @@ export default function CaseStudy({ project, previous, next }: CaseStudyProps) {
   const copy = project.copy[lang];
   const labels = uiCopy[lang].case;
   const style = project.grade ? ({ "--grade": project.grade } as CSSProperties) : undefined;
-  const backHref = project.context === "institutional" ? "/#institucional" : "/#pessoal";
+  const backHref = localizePath(lang, project.context === "institutional" ? "/#institucional" : "/#pessoal");
 
   return (
     <main style={style} className="min-h-screen bg-sala text-projetor">
@@ -58,12 +61,16 @@ export default function CaseStudy({ project, previous, next }: CaseStudyProps) {
                 <dt className="text-lg font-semibold">{labels.role}</dt>
                 <dd className="m-0 mt-2 leading-relaxed text-projetor/85">{project.roles.map((role) => localizeRole(lang, role)).join(", ")}</dd>
               </div>
-              <div>
-                <dt className="text-lg font-semibold">{labels.tools}</dt>
-                <dd className="m-0 mt-2 leading-relaxed text-projetor/85">{project.tools.join(", ")}</dd>
-              </div>
+              {project.tools.length > 0 && (
+                <div>
+                  <dt className="text-lg font-semibold">{labels.tools}</dt>
+                  <dd className="m-0 mt-2 leading-relaxed text-projetor/85">{project.tools.join(", ")}</dd>
+                </div>
+              )}
             </dl>
           </div>
+
+          {project.sections && <CaseSections sections={project.sections} language={lang} />}
 
           <nav aria-label={lang === "pt" ? "Navegação entre projetos" : "Project navigation"} className="grid border-t border-white/15 sm:grid-cols-2">
             <CaseLink project={previous} language={lang} direction="previous" label={labels.previous} />
@@ -88,6 +95,17 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
     );
   }
 
+  if (media.kind === "gallery" && media.layout === "photos") {
+    return (
+      <div className="bg-mesa pb-10 pt-24">
+        <div className="mx-auto grid max-w-[1600px] gap-4 px-5 sm:px-8 lg:gap-6 lg:px-12 xl:px-16">
+          <PhotoRow images={media.images.slice(0, 2)} language={language} priority />
+          <PhotoRow images={media.images.slice(2)} language={language} />
+        </div>
+      </div>
+    );
+  }
+
   if (media.kind === "gallery") {
     return (
       <div className="bg-mesa pb-6 pt-24 text-sala">
@@ -99,6 +117,20 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
           sizes="(max-width: 1023px) 82vw, 38rem"
           variant="strip"
         />
+      </div>
+    );
+  }
+
+  if (media.layout) {
+    const isScreen = media.layout === "screen";
+    return (
+      <div style={{ background: media.background }} className={isScreen ? "px-5 pb-10 pt-24 sm:px-8 lg:px-12 lg:pb-16 lg:pt-28 xl:px-16" : "pt-14 lg:pt-16"}>
+        <figure
+          className={`relative m-0 mx-auto overflow-hidden ${isScreen ? "max-w-[1400px] rounded-xl" : ""}`}
+          style={{ aspectRatio: media.image.size ? media.image.size.width / media.image.size.height : undefined }}
+        >
+          <Image src={media.image.src} alt={media.image.alt[language]} fill priority quality={95} sizes="100vw" className="object-cover" />
+        </figure>
       </div>
     );
   }
@@ -116,7 +148,7 @@ function CaseLink({ project, language, direction, label }: { project: Project; l
   const isNext = direction === "next";
   return (
     <Link
-      href={`/projetos/${project.slug}`}
+      href={localizePath(language, `/projetos/${project.slug}`)}
       className={`group flex min-h-40 flex-col justify-center gap-2 py-8 transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grade ${isNext ? "items-end border-t border-white/15 text-right sm:border-l sm:border-t-0 sm:pl-10" : "items-start sm:pr-10"}`}
     >
       <span className="flex items-center gap-2 text-sm text-penumbra">

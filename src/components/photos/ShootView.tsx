@@ -12,6 +12,7 @@ import type { Photo, PhotoShoot } from "@/data/photos";
 import { uiCopy } from "@/data/ui-copy";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePhotoMode } from "@/hooks/usePhotoMode";
+import { localizePath } from "@/lib/routes";
 
 interface ShootViewProps {
   shoot: PhotoShoot;
@@ -42,7 +43,7 @@ export default function ShootView({ shoot, next }: ShootViewProps) {
   const count = `${shoot.photos.length} ${copy.count}`;
 
   return (
-    <PhotosShell mode={mode} canSwitch={canSwitch} onModeChange={setMode} backHref={`/fotos${query}`}>
+    <PhotosShell mode={mode} canSwitch={canSwitch} onModeChange={setMode} backHref={localizePath(lang, `/fotos${query}`)}>
       {mode === "sequence" ? (
         <PhotoRing
           key={isWide ? "wide" : "narrow"}
@@ -73,7 +74,7 @@ export default function ShootView({ shoot, next }: ShootViewProps) {
           onOpen={(photos, index) => setEnlarged({ photos, index })}
         />
       )}
-      <Link href={`/fotos/${next.slug}${query}`} className="fotos-next">
+      <Link href={localizePath(lang, `/fotos/${next.slug}${query}`)} className="fotos-next">
         <span>{copy.next}</span>
         <strong>{next.title[lang]}</strong>
       </Link>

@@ -1,7 +1,9 @@
 "use client";
 
 import DesignShowcase from "@/components/DesignShowcase";
+import IdentityFeature from "@/components/IdentityFeature";
 import InstitutionalMotion from "@/components/InstitutionalMotion";
+import PrintShowcase from "@/components/PrintShowcase";
 import { useLanguage } from "@/context/LanguageContext";
 import { uiCopy } from "@/data/ui-copy";
 
@@ -17,8 +19,12 @@ export default function Institutional() {
           <p className="max-w-[46ch] text-pretty text-lg leading-relaxed lg:pb-2 lg:text-xl">{copy.description}</p>
         </div>
       </header>
-      <InstitutionalMotion />
+      <IdentityFeature />
+      <div className="border-t border-black/15">
+        <InstitutionalMotion />
+      </div>
       <DesignShowcase />
+      <PrintShowcase />
     </section>
   );
 }

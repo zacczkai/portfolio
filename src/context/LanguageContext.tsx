@@ -1,44 +1,19 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
-import pt from "../locales/pt";
-import en from "../locales/en";
+import { createContext, useContext, type ReactNode } from "react";
+import type { Language } from "@/data/projects";
 
-type Language = "pt" | "en";
-type Translations = typeof pt;
+const LanguageContext = createContext<Language | undefined>(undefined);
 
-interface LanguageContextType {
-  lang: Language;
-  t: Translations;
-  toggleLanguage: () => void;
-}
-
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>("pt");
-
-  const toggleLanguage = () => {
-    setLang((prev) => (prev === "pt" ? "en" : "pt"));
-  };
-
-  const t = lang === "pt" ? pt : en;
-
-  React.useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  return (
-    <LanguageContext.Provider value={{ lang, t, toggleLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+/** The language comes from the address: each root layout sets its own. */
+export function LanguageProvider({ language, children }: { language: Language; children: ReactNode }) {
+  return <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
-  const context = useContext(LanguageContext);
-  if (context === undefined) {
+  const lang = useContext(LanguageContext);
+  if (lang === undefined) {
     throw new Error("useLanguage must be used within a LanguageProvider");
   }
-  return context;
+  return { lang };
 }

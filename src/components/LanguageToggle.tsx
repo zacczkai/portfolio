@@ -1,29 +1,35 @@
 "use client";
 
+import LanguageLink from "@/components/LanguageLink";
 import { useLanguage } from "@/context/LanguageContext";
-import { Globe } from "lucide-react";
-import { motion } from "framer-motion";
+
+const LANGUAGES = [
+  { id: "pt", label: "PT", name: "Português (PT)" },
+  { id: "en", label: "EN", name: "English (EN)" },
+] as const;
 
 const TONES = {
-  dark: "border-white/25 bg-black/30 text-white hover:border-white/70 hover:bg-white/10 focus-visible:ring-grade focus-visible:ring-offset-black",
-  light: "border-black/25 bg-transparent text-black hover:border-black/70 focus-visible:ring-black focus-visible:ring-offset-white",
+  dark: { frame: "border-white/30", active: "bg-white text-black", idle: "text-white/75 hover:text-white", ring: "focus-visible:ring-grade" },
+  light: { frame: "border-black/30", active: "bg-black text-white", idle: "text-black/70 hover:text-black", ring: "focus-visible:ring-mata" },
 };
 
 export default function LanguageToggle({ className = "", tone = "dark" }: { className?: string; tone?: keyof typeof TONES }) {
-  const { lang, toggleLanguage } = useLanguage();
+  const { lang } = useLanguage();
+  const styles = TONES[tone];
 
   return (
-    <motion.button
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.5 }}
-      onClick={toggleLanguage}
-      type="button"
-      aria-label={lang === "pt" ? "Mudar idioma para inglês" : "Switch language to Portuguese"}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${TONES[tone]} ${className}`}
-    >
-      <Globe className="w-4 h-4" />
-      <span className="text-sm font-medium uppercase">{lang}</span>
-    </motion.button>
+    <div role="group" aria-label={lang === "pt" ? "Idioma do site" : "Site language"} className={`inline-grid h-11 grid-cols-2 items-stretch border p-1 transition-colors ${styles.frame} ${className}`}>
+      {LANGUAGES.map(({ id, label, name }) => (
+        <LanguageLink
+          key={id}
+          language={id}
+          aria-label={name}
+          aria-current={lang === id ? "true" : undefined}
+          className={`inline-flex min-w-9 items-center justify-center px-2 text-sm font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 ${styles.ring} ${lang === id ? styles.active : styles.idle}`}
+        >
+          {label}
+        </LanguageLink>
+      ))}
+    </div>
   );
 }

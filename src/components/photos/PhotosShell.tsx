@@ -8,6 +8,7 @@ import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { uiCopy } from "@/data/ui-copy";
 import type { PhotoMode } from "@/hooks/usePhotoMode";
+import { localizePath } from "@/lib/routes";
 
 interface PhotosShellProps {
   mode: PhotoMode;
@@ -35,7 +36,7 @@ export default function PhotosShell({ mode, canSwitch, onModeChange, backHref, c
             <span>{copy.allPhotos}</span>
           </Link>
         ) : (
-          <ShutterLink href="/" className="fotos-back fotos-profile">
+          <ShutterLink href={localizePath(lang, "/")} className="fotos-back fotos-profile">
             <span>{copy.backToSite}</span>
           </ShutterLink>
         )}
@@ -50,8 +51,8 @@ export default function PhotosShell({ mode, canSwitch, onModeChange, backHref, c
       </header>
       {children}
       <footer className="fotos-footer">
-        <Link href="/">Enzo Guerreiro</Link>
-        <Link href="/#contato">{copy.contact}</Link>
+        <Link href={localizePath(lang, "/")}>Enzo Guerreiro</Link>
+        <Link href={localizePath(lang, "/#contato")}>{copy.contact}</Link>
       </footer>
     </main>
   );

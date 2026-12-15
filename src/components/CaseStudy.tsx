@@ -31,19 +31,26 @@ export default function CaseStudy({ project, previous, next }: CaseStudyProps) {
   return (
     <main style={style} className="min-h-screen bg-sala text-projetor">
       <Navbar />
-      <article>
+      <article id="conteudo" tabIndex={-1} className="outline-none">
+        {/* whoever lands here from a shared link sees what the project is before the media */}
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 pb-3 pt-[4.5rem] sm:px-8 lg:px-12 lg:pt-24 xl:px-16">
+          <Link
+            href={backHref}
+            className="-ml-0.5 inline-flex min-h-11 items-center gap-2 text-sm text-projetor/75 transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
+          >
+            <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />{labels.back}
+          </Link>
+          <p className="text-sm text-projetor/75" aria-hidden="true">
+            <span className="font-semibold text-projetor">{copy.shortTitle}</span>
+            <span className="text-grade"> · {getProjectLabel(lang, project)}, {project.year}</span>
+          </p>
+        </div>
         <ProjectFullMedia project={project} language={lang} label={labels.fullVideo} />
 
         <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <header className="grid gap-5 border-b border-white/15 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,34rem)] lg:items-end lg:gap-12 lg:py-14">
             <div>
-              <Link
-                href={backHref}
-                className="-ml-0.5 inline-flex min-h-11 items-center gap-2 text-sm text-projetor/75 transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
-              >
-                <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />{labels.back}
-              </Link>
-              <h1 className="type-display mt-3 text-balance text-[clamp(3rem,7.5vw,7.5rem)]">{copy.shortTitle}</h1>
+              <h1 className="type-display text-balance text-[clamp(3rem,7.5vw,7.5rem)]">{copy.shortTitle}</h1>
               <p className="mt-3 text-base text-grade">{getProjectLabel(lang, project)}, {project.year}</p>
             </div>
             <p className="text-pretty text-lg leading-snug lg:pb-1 lg:text-xl">{copy.summary}</p>
@@ -87,7 +94,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
   const media = project.media;
   if (media.kind === "video") {
     return (
-      <div className="px-[var(--stage-gutter)] pt-20">
+      <div className="px-[var(--stage-gutter)]">
         <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
           <CaseVideoPlayer project={project} language={language} label={label} />
         </ViewTransition>
@@ -97,7 +104,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
 
   if (media.kind === "gallery" && media.layout === "photos") {
     return (
-      <div className="bg-mesa pb-10 pt-24">
+      <div className="bg-mesa pb-10 pt-6 lg:pt-8">
         <div className="mx-auto grid max-w-[1600px] gap-4 px-5 sm:px-8 lg:gap-6 lg:px-12 xl:px-16">
           <PhotoRow images={media.images.slice(0, 2)} language={language} priority />
           <PhotoRow images={media.images.slice(2)} language={language} />
@@ -108,7 +115,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
 
   if (media.kind === "gallery") {
     return (
-      <div className="bg-mesa pb-6 pt-24 text-sala">
+      <div className="bg-mesa pb-6 pt-6 text-sala lg:pt-8">
         <ProjectCarousel
           images={media.images}
           language={language}
@@ -124,7 +131,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
   if (media.layout) {
     const isScreen = media.layout === "screen";
     return (
-      <div style={{ background: media.background }} className={isScreen ? "px-5 pb-10 pt-24 sm:px-8 lg:px-12 lg:pb-16 lg:pt-28 xl:px-16" : "pt-14 lg:pt-16"}>
+      <div style={{ background: media.background }} className={isScreen ? "px-5 pb-10 pt-8 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12 xl:px-16" : ""}>
         <figure
           className={`relative m-0 mx-auto overflow-hidden ${isScreen ? "max-w-[1400px] rounded-xl" : ""}`}
           style={{ aspectRatio: media.image.size ? media.image.size.width / media.image.size.height : undefined }}
@@ -136,7 +143,7 @@ function ProjectFullMedia({ project, language, label }: { project: Project; lang
   }
 
   return (
-    <div className="bg-mesa px-[var(--stage-gutter)] pb-8 pt-24">
+    <div className="bg-mesa px-[var(--stage-gutter)] pb-8 pt-6 lg:pt-8">
       <figure className="case-media-artwork relative m-0 mx-auto overflow-hidden">
         <Image src={media.image.src} alt={media.image.alt[language]} fill priority quality={95} sizes="(max-width: 1023px) calc(100vw - 40px), 960px" className="object-contain" />
       </figure>

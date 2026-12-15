@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getPosterTime, type Project } from "@/data/projects";
 import { getCloudinaryPosterUrl, getCloudinaryPreviewUrl, getResponsivePosterWidth } from "@/lib/cloudinary";
 import { getPreviewRecovery } from "@/lib/media-policy";
+import { usePreviewPause } from "@/hooks/usePreviewPause";
 import { useStaticMedia } from "@/hooks/useStaticMedia";
 import { useViewportWidth } from "@/hooks/useViewportWidth";
 import { localizePath } from "@/lib/routes";
@@ -17,6 +18,8 @@ const MAX_PREVIEW_WIDTH = 1920;
 const FIT_CLASSES = {
   cover: "object-cover",
   contain: "object-contain",
+  /** Letterboxed on wide screens, cropped to fill on phones held upright. */
+  stage: "object-contain max-sm:portrait:object-cover",
 } as const;
 
 interface ProjectPreviewProps {
@@ -56,7 +59,9 @@ export default function ProjectPreview({
   const [posterUnavailable, setPosterUnavailable] = useState(false);
   const [previewAttempt, setPreviewAttempt] = useState(1);
   const copy = project.copy[language];
-  const canMove = !useStaticMedia();
+  const isStatic = useStaticMedia();
+  const isPaused = usePreviewPause();
+  const canMove = !isStatic && !isPaused;
   const isControlled = playing !== undefined;
   const isVideo = project.media.kind === "video";
   const isPlaying = canMove && isVideo && (isControlled ? playing : isHovered);

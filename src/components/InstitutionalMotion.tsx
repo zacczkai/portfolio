@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useInView } from "framer-motion";
 import { ViewTransition, useEffect, useRef, useState } from "react";
+import PreviewPauseToggle from "@/components/PreviewPauseToggle";
 import ProjectPreview from "@/components/ProjectPreview";
 import { useLanguage } from "@/context/LanguageContext";
 import { institutionalVideos } from "@/data/projects";
@@ -33,7 +34,10 @@ export default function InstitutionalMotion() {
 
   return (
     <div className="mx-auto max-w-[1600px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20 xl:px-16">
-      <h3 className="type-display text-[clamp(2.5rem,5vw,5.5rem)]">{copy.videoTitle}</h3>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h3 className="type-display text-[clamp(2.5rem,5vw,5.5rem)]">{copy.videoTitle}</h3>
+        <PreviewPauseToggle tone="light" className="lg:mb-2" />
+      </div>
       {/* flex-grow follows each aspect ratio, so landscape and portrait frames share one height */}
       <ol ref={listRef} className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-6">
         {institutionalVideos.map((project) => {

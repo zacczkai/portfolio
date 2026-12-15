@@ -49,9 +49,9 @@ test("institutional video keeps the landscape piece first and skips the black op
 
 test("the reel holds only personal landscape pieces, featured work first", () => {
   assert.deepEqual(reelProjects.map((project) => project.slug), [
-    "spider-verse-frenesi-dualidade",
-    "la-la-land-estetica-melancolia",
-    "fight-club-peso-projecao",
+    "spider-verse",
+    "la-la-land",
+    "fight-club",
   ]);
   assert.deepEqual(personalVerticals.map((project) => project.slug), ["naruto-manga-motion"]);
   for (const project of reelProjects) assert.match(project.grade ?? "", /^#[0-9A-F]{6}$/i);

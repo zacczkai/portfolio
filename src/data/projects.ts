@@ -87,6 +87,15 @@ const photo = (name: string, width: number, height: number, pt: string, en: stri
   size: { width, height },
 });
 
+type Paragraphs = Record<Language, readonly string[]>;
+
+/** Social media pieces share one structure: where the topic came from, the design decisions, the copy. */
+const designCase = ({ brief, decisions, copy }: { brief: Paragraphs; decisions: Paragraphs; copy: Paragraphs }): CaseSection[] => [
+  { title: { pt: "Pauta", en: "Brief" }, body: brief },
+  { title: { pt: "Decisões", en: "Decisions" }, body: decisions },
+  { title: { pt: "Texto", en: "Copy" }, body: copy },
+];
+
 export const projects: readonly Project[] = [
   {
     id: "id1",
@@ -319,7 +328,7 @@ export const projects: readonly Project[] = [
     id: "pp1",
     grade: "#F2D61F",
     highlight: { pt: "57 mil visualizações", en: "57,000 views" },
-    slug: "spider-verse-frenesi-dualidade",
+    slug: "spider-verse",
     discipline: "motion",
     context: "authorial",
     year: "2024",
@@ -397,7 +406,7 @@ export const projects: readonly Project[] = [
   {
     id: "pp2",
     grade: "#D86CCB",
-    slug: "la-la-land-estetica-melancolia",
+    slug: "la-la-land",
     discipline: "motion",
     context: "authorial",
     year: "2024",
@@ -476,7 +485,7 @@ export const projects: readonly Project[] = [
   {
     id: "pp4",
     grade: "#E5534B",
-    slug: "fight-club-peso-projecao",
+    slug: "fight-club",
     discipline: "motion",
     context: "authorial",
     year: "2023",
@@ -590,7 +599,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "dc1",
-    slug: "halloween-verdadeiro-medo",
+    slug: "post-halloween",
     discipline: "design",
     context: "institutional",
     year: "2025",
@@ -602,25 +611,41 @@ export const projects: readonly Project[] = [
         title: "Post de Halloween",
         shortTitle: "Halloween",
         summary: "Post de Halloween sobre o medo de não planejar a aposentadoria.",
-        description: [
-          "A ideia era usar o Halloween para falar de previdência.",
-          "O monstro da peça é a falta de planejamento financeiro.",
-        ],
+        description: ["Post para o Halloween que usa a data para falar de previdência."],
       },
       en: {
         title: "Halloween post",
         shortTitle: "Halloween",
         summary: "A Halloween post about the fear of not planning for retirement.",
-        description: [
-          "The idea was to use Halloween to talk about pensions.",
-          "The monster in the piece is the lack of financial planning.",
-        ],
+        description: ["A Halloween post that uses the date to talk about pensions."],
       },
     },
     media: {
       kind: "image",
-      image: image("/images/halloween.png", "Peça de Halloween da DF-Previcom", "DF-Previcom Halloween campaign"),
+      image: image("/images/halloween.png", "Post de Halloween da DF-Previcom: uma enquete de medos com a opção futuro sem reserva financeira marcada", "DF-Previcom Halloween post: a poll of fears with the option future without savings ticked"),
     },
+    sections: designCase({
+      brief: {
+        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. No Halloween, a questão era falar de medo sem fugir do tema da fundação."],
+        en: ["Holidays were part of the communication plan I put together. For Halloween, the question was how to talk about fear without leaving the fund’s subject behind."],
+      },
+      decisions: {
+        pt: [
+          "A peça imita uma enquete: fantasmas, monstros, sexta-feira 13 e, marcado, futuro sem reserva financeira. O monstro é a falta de planejamento.",
+          "Textura cinza, aranha, teias e uma fonte de terror só no título. O resto do texto fica numa fonte simples, para ser lido de primeira.",
+          "A opção marcada é a única sublinhada, para o olho cair nela.",
+        ],
+        en: [
+          "The piece mimics a poll: ghosts, monsters, Friday the 13th and, ticked, a future without savings. The monster is the lack of planning.",
+          "Gray texture, a spider, webs and a horror typeface only in the title. The rest of the text uses a plain typeface, so it reads at first glance.",
+          "The ticked option is the only underlined one, so the eye lands on it.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi o texto. O título pergunta qual é o maior medo de quem lê, e a resposta certa já vem marcada."],
+        en: ["I wrote the text. The title asks readers about their biggest fear, and the right answer is already ticked."],
+      },
+    }),
   },
   {
     id: "dc2",
@@ -629,40 +654,52 @@ export const projects: readonly Project[] = [
     context: "institutional",
     year: "2026",
     homePlacement: { section: "design-showcase", order: 5 },
-    roles: ["Direção de arte", "Design"],
+    roles: ["Direção de arte", "Design", "Copy"],
     tools: ["Photoshop"],
     copy: {
       pt: {
         title: "Dia do Servidor Público",
         shortTitle: "Dia do Servidor Público",
         summary: "Post da DF-Previcom para o 28 de outubro.",
-        description: [
-          "Peça produzida no Photoshop em 2026 para o Dia do Servidor Público, celebrado em 28 de outubro.",
-          "Apliquei texturas na composição. A ilustração é do Freepik.",
-          "Os cobogós em verde, atrás da ilustração, são uma marca de Brasília e buscam representar os servidores da cidade, já que a entidade em que eu trabalho é voltada a eles.",
-          "Os dois gradientes da peça buscam simbolizar movimento, sem que um brigue visualmente com o outro.",
-        ],
+        description: ["Post para o Dia do Servidor Público, 28 de outubro, feito no Photoshop em 2026."],
       },
       en: {
         title: "Public Servant Day",
         shortTitle: "Public Servant Day",
         summary: "A DF-Previcom post for October 28.",
-        description: [
-          "Artwork made in Photoshop in 2026 for Brazil’s Public Servant Day, October 28.",
-          "I applied textures to the composition. The illustration is from Freepik.",
-          "The green cobogós (hollow blocks) behind the illustration are a Brasília landmark and stand for the city’s public servants, the audience of the institution I work for.",
-          "The two gradients in the piece suggest movement without visually competing with each other.",
-        ],
+        description: ["A post for Brazil’s Public Servant Day, October 28, made in Photoshop in 2026."],
       },
     },
     media: {
       kind: "image",
       image: image("/images/dia-do-servidor-publico.webp", "Peça do Dia do Servidor Público com três servidores ilustrados", "Public Servant Day artwork with three illustrated public servants"),
     },
+    sections: designCase({
+      brief: {
+        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. Esta pesa mais para a DF-Previcom, que é a previdência dos servidores do Distrito Federal."],
+        en: ["Holidays were part of the communication plan I put together. This one matters more to DF-Previcom, the pension fund for public servants of the Federal District."],
+      },
+      decisions: {
+        pt: [
+          "Os cobogós verdes, atrás da ilustração, são uma marca de Brasília e representam os servidores da cidade.",
+          "Os dois gradientes da peça sugerem movimento sem que um brigue com o outro.",
+          "Apliquei texturas na composição. A ilustração é do Freepik.",
+        ],
+        en: [
+          "The green cobogós (hollow blocks) behind the illustration are a Brasília landmark and stand for the city’s public servants.",
+          "The two gradients in the piece suggest movement without competing with each other.",
+          "I applied textures to the composition. The illustration is from Freepik.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi o texto. O selo “Uma homenagem a quem move o DF” diz para quem é a peça."],
+        en: ["I wrote the text. The tag “A tribute to those who keep the Federal District moving” says who the piece is for."],
+      },
+    }),
   },
   {
     id: "dc3",
-    slug: "dia-das-criancas-educacao-conscientizacao",
+    slug: "post-dia-das-criancas",
     discipline: "design",
     context: "institutional",
     year: "2025",
@@ -674,55 +711,87 @@ export const projects: readonly Project[] = [
         title: "Post de Dia das Crianças",
         shortTitle: "Dia das Crianças",
         summary: "Post de Dia das Crianças sobre educação financeira.",
-        description: [
-          "Em vez de só dar parabéns, a peça usa a data para falar de educação financeira, um dos temas da instituição.",
-          "O layout tem bastante contraste para ser lido rápido no feed.",
-        ],
+        description: ["Post para o Dia das Crianças, 12 de outubro, que usa a data para falar de educação financeira."],
       },
       en: {
         title: "Children’s Day post",
         shortTitle: "Children’s Day",
         summary: "A Children’s Day post about financial education.",
-        description: [
-          "Instead of a plain greeting, the piece uses the date to talk about financial education, one of the institution’s themes.",
-          "The layout has strong contrast so it reads quickly in the feed.",
-        ],
+        description: ["A post for Brazil’s Children’s Day, October 12, that uses the date to talk about financial education."],
       },
     },
     media: {
       kind: "image",
-      image: image("/images/post dia das crianças.png", "Peça de Dia das Crianças sobre educação financeira", "Children’s Day artwork about financial education"),
+      image: image("/images/post dia das crianças.png", "Post de Dia das Crianças com uma menina guardando moeda no cofrinho", "Children’s Day post with a girl putting a coin in a piggy bank"),
     },
+    sections: designCase({
+      brief: {
+        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. Em vez de só dar parabéns, a peça puxa a data para a educação financeira, um dos temas da instituição."],
+        en: ["Holidays were part of the communication plan I put together. Instead of a plain greeting, the piece pulls the date toward financial education, one of the institution’s themes."],
+      },
+      decisions: {
+        pt: [
+          "A foto de uma criança guardando moeda no cofrinho resume o assunto antes de qualquer texto. A foto é de banco de imagens.",
+          "O título fica na área clara da foto, e a pergunta vai num balão verde, para ser lida rápido no feed.",
+        ],
+        en: [
+          "A photo of a child putting a coin in a piggy bank sums up the subject before any text. The photo is from a stock library.",
+          "The title sits on the light area of the photo, and the question goes in a green balloon, so it reads quickly in the feed.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi o texto. A pergunta “Você sabe como ensinar seus filhos?” fala com os adultos que seguem a DF-Previcom, não com as crianças."],
+        en: ["I wrote the text. The question “Do you know how to teach your children?” speaks to the adults who follow DF-Previcom, not to the children."],
+      },
+    }),
   },
   {
     id: "car1",
-    slug: "traducao-visual-temas-complexos",
+    slug: "carrossel-conselho-deliberativo",
     discipline: "design",
     context: "institutional",
     year: "2025",
     homePlacement: { section: "design-showcase", order: 1 },
-    roles: ["Direção de arte", "Design editorial", "Diagramação"],
+    roles: ["Direção de arte", "Design editorial", "Diagramação", "Copy"],
     tools: ["Photoshop", "Illustrator"],
     copy: {
       pt: {
         title: "Carrossel sobre o Conselho Deliberativo",
         shortTitle: "O que é o Conselho Deliberativo",
         summary: "Carrossel que explica o que é o Conselho Deliberativo e quem faz parte dele.",
-        description: [
-          "O carrossel explica a estrutura de um órgão estatutário para quem não conhece o assunto.",
-          "Dividi o conteúdo em uma ideia por lâmina, com pouco texto e bastante espaço.",
-        ],
+        description: ["Carrossel de cinco lâminas sobre o Conselho Deliberativo da DF-Previcom: o que é, quem faz parte, o que é gestão paritária e o que ele decide."],
       },
       en: {
         title: "Deliberative Council carousel",
         shortTitle: "What the Council is",
         summary: "A carousel explaining what the Deliberative Council is and who sits on it.",
-        description: [
-          "The carousel explains a statutory body to people who are new to the subject.",
-          "I split the content into one idea per slide, with little text and plenty of space.",
-        ],
+        description: ["A five-slide carousel about DF-Previcom’s Deliberative Council: what it is, who sits on it, what equal representation means and what it decides."],
       },
     },
+    sections: designCase({
+      brief: {
+        pt: ["O tema entrou no planejamento de comunicação que eu montava. O conselho é o órgão máximo da fundação, e metade dele é eleita pelos próprios participantes, mas o assunto costuma vir em linguagem de estatuto."],
+        en: ["The topic was part of the communication plan I put together. The council is the fund’s highest body, and half of it is elected by the members themselves, but the subject usually comes in the language of bylaws."],
+      },
+      decisions: {
+        pt: [
+          "Uma pergunta por lâmina, no título: o que é, quem faz parte, o que é gestão paritária e quais são as funções.",
+          "Os números viram imagem: seis ícones de pessoas para os seis membros e um círculo dividido ao meio para a gestão paritária.",
+          "As palavras-chave ficam em verde-claro no meio do texto, para quem só passa o olho.",
+          "O fundo é contínuo, com formas que atravessam de uma lâmina para a outra. A ilustração da capa é de banco de imagens.",
+        ],
+        en: [
+          "One question per slide, in the title: what it is, who sits on it, what equal representation means and what it does.",
+          "The numbers become images: six people icons for the six members and a circle split in half for equal representation.",
+          "Keywords are set in light green within the text, for people who only skim.",
+          "The background is continuous, with shapes crossing from one slide to the next. The cover illustration is from a stock library.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi os textos. Troquei termos de estatuto por frases curtas, como “metade eleita diretamente por você e a outra metade indicada pelos patrocinadores”, e a última lâmina diz por que essa estrutura existe."],
+        en: ["I wrote the texts. I swapped bylaw terms for short sentences, such as “half elected directly by you and the other half appointed by the sponsors”, and the last slide says why this structure exists."],
+      },
+    }),
     media: {
       kind: "gallery",
       images: [1, 2, 3, 4, 5].map((number) =>
@@ -732,33 +801,49 @@ export const projects: readonly Project[] = [
   },
   {
     id: "car2",
-    slug: "educacao-financeira-leitura-fluida",
+    slug: "carrossel-educacao-financeira",
     discipline: "design",
     context: "institutional",
     year: "2025",
     homePlacement: { section: "design-showcase", order: 2 },
-    roles: ["Direção de arte", "Design editorial", "Diagramação"],
+    roles: ["Direção de arte", "Design editorial", "Diagramação", "Copy"],
     tools: ["Photoshop", "Illustrator"],
     copy: {
       pt: {
         title: "Carrossel de educação financeira",
         shortTitle: "Educação financeira",
         summary: "Carrossel contínuo, com uma linha que liga uma lâmina à outra.",
-        description: [
-          "Como o tema é denso, desenhei as lâminas como uma imagem só.",
-          "Uma linha passa por todas elas e leva até a chamada final.",
-        ],
+        description: ["Carrossel de cinco lâminas sobre planejamento financeiro, desenhado como uma imagem só."],
       },
       en: {
         title: "Financial education carousel",
         shortTitle: "Financial education",
         summary: "A continuous carousel, with a line linking one slide to the next.",
-        description: [
-          "The topic is dense, so I designed the slides as a single image.",
-          "A line runs through all of them and leads to the final call to action.",
-        ],
+        description: ["A five-slide carousel about financial planning, designed as a single image."],
       },
     },
+    sections: designCase({
+      brief: {
+        pt: ["Educação financeira é um tema fixo do planejamento de comunicação que eu montava. A ideia era mostrar o caminho do planejamento até a previdência, um passo por lâmina."],
+        en: ["Financial education is a recurring topic in the communication plan I put together. The idea was to show the path from planning to a pension, one step per slide."],
+      },
+      decisions: {
+        pt: [
+          "Como o tema é denso, as cinco lâminas formam uma imagem contínua: a onda azul do topo e a linha da base passam por todas e levam até a chamada final.",
+          "A mesma personagem aparece em cada etapa e muda de postura: pensativa no começo, guardando dinheiro no meio e confiante no fim, ao lado do saco de moedas.",
+          "As ilustrações são de banco de imagens. A sequência e a composição são minhas.",
+        ],
+        en: [
+          "The topic is dense, so the five slides form one continuous image: the blue wave at the top and the baseline run through all of them and lead to the final call to action.",
+          "The same character appears at each step and changes posture: thoughtful at first, saving money in the middle and confident at the end, next to a bag of coins.",
+          "The illustrations are from a stock library. The sequence and the composition are mine.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi os textos. Os títulos seguem uma ordem: planejamento, escolhas, pequenas atitudes, tempo e a pergunta final.", "A penúltima lâmina liga o assunto à DF-Previcom: quem poupa no plano ganha a força dos juros compostos e do aporte do GDF."],
+        en: ["I wrote the texts. The titles follow an order: planning, choices, small habits, time and the final question.", "The second-to-last slide ties the subject to DF-Previcom: people who save in the plan get the strength of compound interest and of the Federal District government’s matching contribution."],
+      },
+    }),
     media: {
       kind: "gallery",
       images: [1, 2, 3, 4, 5].map((number) =>
@@ -768,7 +853,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "car3",
-    slug: "inbound-marketing-agora-futuro",
+    slug: "carrossel-reserva-de-emergencia",
     discipline: "design",
     context: "institutional",
     year: "2025",
@@ -780,21 +865,39 @@ export const projects: readonly Project[] = [
         title: "Carrossel sobre reserva de emergência",
         shortTitle: "Reserva de emergência",
         summary: "Carrossel que explica para que serve a reserva de emergência.",
-        description: [
-          "Conteúdo de topo de funil sobre reserva de emergência.",
-          "O guarda-chuva representa a proteção: a reserva cobre os imprevistos e a previdência, o longo prazo.",
-        ],
+        description: ["Carrossel de quatro lâminas sobre reserva de emergência, que termina ligando o assunto à previdência."],
       },
       en: {
         title: "Emergency fund carousel",
         shortTitle: "Emergency fund",
         summary: "A carousel explaining what an emergency fund is for.",
-        description: [
-          "Top-of-funnel content about emergency funds.",
-          "The umbrella stands for protection: the fund covers the unexpected, the pension covers the long term.",
-        ],
+        description: ["A four-slide carousel about emergency funds that ends by tying the subject to a pension."],
       },
     },
+    sections: designCase({
+      brief: {
+        pt: ["O tema entrou no planejamento de comunicação que eu montava. Reserva de emergência interessa a qualquer pessoa, não só a quem já está no plano, e abre caminho para falar de previdência."],
+        en: ["The topic was part of the communication plan I put together. An emergency fund matters to anyone, not only to plan members, and it opens the way to talk about pensions."],
+      },
+      decisions: {
+        pt: [
+          "A personagem com guarda-chuva atravessa as duas primeiras lâminas: a capa mostra só a ponta do guarda-chuva e puxa para a próxima.",
+          "O guarda-chuva representa a proteção. A reserva cobre os imprevistos; a previdência, o longo prazo.",
+          "Exemplos e aplicações ficam em pílulas: salmão para os imprevistos, verde para onde guardar o dinheiro.",
+          "Cada lâmina tem o número da página e uma seta, para quem não percebe que o post continua. As ilustrações são de banco de imagens.",
+        ],
+        en: [
+          "The character with the umbrella crosses the first two slides: the cover shows only the tip of the umbrella and pulls you to the next one.",
+          "The umbrella stands for protection. The fund covers the unexpected; the pension, the long term.",
+          "Examples and investments sit in pills: salmon for the unexpected, green for where to keep the money.",
+          "Each slide has a page number and an arrow, for people who miss that the post goes on. The illustrations are from a stock library.",
+        ],
+      },
+      copy: {
+        pt: ["Escrevi os textos. A terceira lâmina tira o foco do lucro e põe na liquidez: aplicações com resgate no mesmo dia (D+0) ou no seguinte (D+1).", "A última lâmina fecha em duas palavras, agora e futuro, e leva ao site da DF-Previcom."],
+        en: ["I wrote the texts. The third slide moves the focus from profit to liquidity: investments that can be withdrawn the same day (D+0) or the next (D+1).", "The last slide closes on two words, now and future, and points to DF-Previcom’s website."],
+      },
+    }),
     media: {
       kind: "gallery",
       images: [1, 2, 3, 4].map((number) =>

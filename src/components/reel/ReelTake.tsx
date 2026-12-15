@@ -49,7 +49,7 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
             sizes="100vw"
             label={copy.title}
             className="h-full w-full"
-            fit="contain"
+            fit="stage"
             backdrop
             playing={isPlaying}
             time={isActive ? time : undefined}
@@ -58,12 +58,12 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
       </motion.div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-[var(--reel-rail)] grid h-[var(--reel-caption)] content-center gap-y-1 bg-sala px-5 sm:px-8 lg:grid-cols-[clamp(13rem,22vw,26rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-x-10 lg:px-12 xl:px-16">
-        <motion.h2
+        <motion.h3
           className="reel-detail whitespace-nowrap text-[clamp(1.875rem,3.1vw,3.25rem)] font-bold leading-none tracking-[-0.015em] text-projetor"
           style={{ fontStretch, opacity: detailOpacity }}
         >
           {copy.shortTitle}
-        </motion.h2>
+        </motion.h3>
         <motion.div className="reel-detail min-w-0 max-w-[68ch]" style={{ opacity: detailOpacity, y: detailY }}>
           <p className="text-pretty text-sm leading-snug text-projetor lg:text-base">{copy.summary}</p>
           <p className="mt-0.5 hidden truncate text-sm text-projetor/65 lg:block">
@@ -74,6 +74,7 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
           {project.highlight && <p className="text-sm font-semibold text-grade">{project.highlight[language]}</p>}
           <Link
             href={localizePath(language, `/projetos/${project.slug}`)}
+            aria-label={`${viewLabel}: ${copy.title}`}
             className="pointer-events-auto inline-flex min-h-11 shrink-0 items-center gap-2 text-base font-semibold text-projetor underline decoration-grade decoration-2 underline-offset-4 transition-colors hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
           >
             {viewLabel}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />

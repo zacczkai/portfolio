@@ -28,7 +28,7 @@ export default function PhotosShell({ mode, canSwitch, onModeChange, backHref, c
   ];
 
   return (
-    <main className="fotos">
+    <main id="conteudo" tabIndex={-1} className="fotos outline-none">
       <header className="fotos-header">
         {backHref ? (
           <Link href={backHref} className="fotos-back">

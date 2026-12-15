@@ -3,12 +3,15 @@
 import { useInView, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { useCallback, useRef, useState, type CSSProperties } from "react";
 import ReelTake from "@/components/reel/ReelTake";
+import Link from "next/link";
+import PreviewPauseToggle from "@/components/PreviewPauseToggle";
 import ReelTimeline from "@/components/reel/ReelTimeline";
 import { useLanguage } from "@/context/LanguageContext";
 import { reelProjects } from "@/data/projects";
 import { uiCopy } from "@/data/ui-copy";
 import { useStaticMedia } from "@/hooks/useStaticMedia";
 import { getActiveTake, getTakeScrollProgress } from "@/lib/reel";
+import { localizePath } from "@/lib/routes";
 
 export default function CinemaReel() {
   const { lang } = useLanguage();
@@ -40,7 +43,18 @@ export default function CinemaReel() {
 
   return (
     <section ref={sectionRef} data-static={isStatic || undefined} style={style} className="reel relative bg-sala">
+      {/* inactive takes are inert while the reel plays, so every film stays reachable from this list */}
+      <nav aria-label={copy.all} className="reel-index">
+        <ul>
+          {reelProjects.map((project) => (
+            <li key={project.id}>
+              <Link href={localizePath(lang, `/projetos/${project.slug}`)}>{copy.view}: {project.copy[lang].title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="reel-stage sticky top-0 h-svh overflow-hidden">
+        <PreviewPauseToggle className="absolute right-5 top-[4.5rem] z-20 sm:right-8 lg:right-12 lg:top-24 xl:right-16" />
         {reelProjects.map((project, index) => (
           <ReelTake
             key={project.id}

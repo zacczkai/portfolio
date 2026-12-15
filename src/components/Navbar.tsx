@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ShutterLink } from "@/components/photos/Shutter";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -164,7 +164,9 @@ export default function Navbar() {
                 {links.map((link, index) => (
                   <li key={link.id}>
                     {link.href ? (
-                      <ShutterLink href={link.href} className={clipClass(link.id)}>{link.label}</ShutterLink>
+                      <ShutterLink href={link.href} className={`${clipClass(link.id)} gap-1`}>
+                        {link.label}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </ShutterLink>
                     ) : (
                       <a
                         href={hrefFor(link)}
@@ -245,7 +247,9 @@ export default function Navbar() {
                 {links.map((link, index) => (
                   <motion.li key={link.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.06 }} className="border-b border-white/10">
                     {link.href ? (
-                      <ShutterLink href={link.href} onClick={closeDrawer} className={drawerLinkClass}>{link.label}</ShutterLink>
+                      <ShutterLink href={link.href} onClick={closeDrawer} className={`${drawerLinkClass} gap-2`}>
+                        {link.label}<ArrowUpRight className="h-6 w-6" aria-hidden="true" />
+                      </ShutterLink>
                     ) : (
                       <a href={hrefFor(link)} onClick={closeDrawer} className={drawerLinkClass}>{link.label}</a>
                     )}

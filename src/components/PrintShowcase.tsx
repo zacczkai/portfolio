@@ -23,6 +23,7 @@ export default function PrintShowcase() {
             <p className="mt-5 max-w-[46ch] text-pretty text-lg lg:mt-auto leading-snug text-black/70">{copy.summary}</p>
             <Link
               href={localizePath(lang, `/projetos/${printProject.slug}`)}
+              aria-label={`${uiCopy[lang].design.open}: ${copy.title}`}
               className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 font-semibold underline decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sala focus-visible:ring-offset-2 focus-visible:ring-offset-mesa"
             >
               {uiCopy[lang].design.open}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />

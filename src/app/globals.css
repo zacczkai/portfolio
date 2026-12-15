@@ -124,15 +124,62 @@ body {
   }
 }
 
+/* the name rises out of a mask instead of stretching: at 75% it fills the line exactly, so any wider frame got cut */
 @keyframes hero-name-in {
+  /* negative vertical insets: with leading 0.8 the glyphs overflow the line box and must not be cut */
   from {
-    font-stretch: 125%;
-    transform: translateY(6%);
+    clip-path: inset(100% 0 -25% 0);
+    transform: translateY(18%);
   }
 
   to {
-    font-stretch: 75%;
+    clip-path: inset(-25% 0 -25% 0);
     transform: translateY(0);
+  }
+}
+
+/* hidden until a keyboard reaches it, then it opens as a small list over the reel */
+.reel-index:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reel-index:focus-within {
+  position: absolute;
+  top: 6rem;
+  left: var(--stage-gutter, 1.25rem);
+  z-index: 40;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: var(--sala);
+}
+
+.reel-index a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--grade);
+  text-underline-offset: 4px;
+}
+
+.reel-index a:focus-visible {
+  outline: 2px solid var(--grade);
+  outline-offset: 2px;
+}
+
+.reel[data-static] .reel-index {
+  display: none;
+}
+
+/* phones held upright: a 4:5 crop above the caption instead of a thin 16:9 strip in a tall black frame */
+@media (max-width: 639px) and (orientation: portrait) {
+  .reel .reel-media {
+    top: max(4rem, calc(100svh - var(--reel-console) - 125vw));
   }
 }
 
@@ -540,6 +587,6 @@ body {
 @keyframes language-prompt-in {
   from {
     opacity: 0;
-    transform: translateY(1rem);
+    transform: translateY(-0.75rem);
   }
 }

@@ -12,10 +12,10 @@ import * as mediaPolicy from "../src/lib/media-policy.ts";
 import { localizeRole } from "../src/data/ui-copy.ts";
 
 const expectedPreviews = {
-  "spider-verse-frenesi-dualidade": { start: 27, duration: 4 },
-  "la-la-land-estetica-melancolia": { start: 31, duration: 6 },
+  "spider-verse": { start: 27, duration: 4 },
+  "la-la-land": { start: 31, duration: 6 },
   "naruto-manga-motion": { start: 0, duration: 5 },
-  "fight-club-peso-projecao": { start: 10, duration: 5 },
+  "fight-club": { start: 10, duration: 5 },
   "institucional-7-anos": { start: 29, duration: 6 },
   "workshop-df-previcom": { start: 0, duration: 6 },
   "conselho-deliberativo": { start: 0, duration: 5 },
@@ -32,7 +32,7 @@ test("stores every approved video preview interval exactly", () => {
 });
 
 test("builds a silent trimmed MP4 preview from the original Cloudinary asset", () => {
-  const spiderVerse = getProjectBySlug("spider-verse-frenesi-dualidade");
+  const spiderVerse = getProjectBySlug("spider-verse");
   assert.ok(spiderVerse);
   assert.equal(spiderVerse.media.kind, "video");
 
@@ -76,9 +76,9 @@ test("orders the three cinematic highlights as Spider-Verse, Institutional and L
   assert.deepEqual(
     featuredProjects.map((project) => project.slug),
     [
-      "spider-verse-frenesi-dualidade",
+      "spider-verse",
       "institucional-7-anos",
-      "la-la-land-estetica-melancolia",
+      "la-la-land",
     ],
   );
 });
@@ -113,7 +113,16 @@ test("preserves the complete 16-project portfolio with localized serializable me
 
 test("keeps every case section bilingual, with sized images and valid links", () => {
   const withSections = projects.filter((project) => project.sections);
-  assert.deepEqual(withSections.map((project) => project.slug), ["nova-identidade-df-previcom", "valia-investimentos"]);
+  assert.deepEqual(withSections.map((project) => project.slug), [
+    "nova-identidade-df-previcom",
+    "valia-investimentos",
+    "post-halloween",
+    "dia-do-servidor-publico",
+    "post-dia-das-criancas",
+    "carrossel-conselho-deliberativo",
+    "carrossel-educacao-financeira",
+    "carrossel-reserva-de-emergencia",
+  ]);
   for (const section of withSections.flatMap((project) => project.sections)) {
     assert.ok(section.title.pt && section.title.en);
     assert.equal(section.body.pt.length, section.body.en.length);
@@ -154,7 +163,7 @@ test("derives the untransformed Cloudinary MP4 for metadata-stable playback", ()
 });
 
 test("reuses the already-generated optimized asset for full playback", () => {
-  const spiderVerse = getProjectBySlug("spider-verse-frenesi-dualidade");
+  const spiderVerse = getProjectBySlug("spider-verse");
   assert.ok(spiderVerse);
   assert.equal(spiderVerse.media.kind, "video");
 
@@ -166,7 +175,7 @@ test("reuses the already-generated optimized asset for full playback", () => {
 
 test("provides responsive preview widths through 4K", () => {
   assert.equal(typeof cloudinary.getCloudinaryPreviewSources, "function");
-  const spiderVerse = getProjectBySlug("spider-verse-frenesi-dualidade");
+  const spiderVerse = getProjectBySlug("spider-verse");
   assert.ok(spiderVerse);
   assert.equal(spiderVerse.media.kind, "video");
 

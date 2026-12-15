@@ -14,18 +14,23 @@ function subscribeToScroll(onStoreChange: () => void) {
 
 const isPastFirstScreen = () => window.scrollY > window.innerHeight * 0.6;
 
+const noSubscription = () => () => {};
+const browserPrefersPortuguese = () => (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase().startsWith("pt");
+
 /**
  * First visit only, and only on the first screen, so it does not cover the work. It never blocks the page: the choice can wait.
- * Whoever opens an English address has already chosen.
+ * Whoever opens an English address, or reads the web in Portuguese, has already chosen.
+ * It sits under the navbar, away from the hero buttons at the bottom of a phone screen.
  */
 export default function LanguagePrompt() {
   const { lang } = useLanguage();
   const choice = useLanguageChoice();
   const isHidden = useSyncExternalStore(subscribeToScroll, isPastFirstScreen, () => true);
-  if (lang === "en" || choice !== null || isHidden) return null;
+  const readsPortuguese = useSyncExternalStore(noSubscription, browserPrefersPortuguese, () => true);
+  if (lang === "en" || choice !== null || isHidden || readsPortuguese) return null;
 
   return (
-    <aside aria-label="Idioma / Language" className="language-prompt fixed inset-x-4 bottom-4 z-30 border border-white/25 bg-black p-4 text-white sm:left-auto sm:w-80">
+    <aside aria-label="Idioma / Language" className="language-prompt fixed inset-x-4 top-[4.5rem] z-30 lg:top-24 border border-white/25 bg-black p-4 text-white sm:left-auto sm:w-80">
       <p className="text-base leading-snug">
         <span lang="pt">Em que idioma você quer ver o site?</span>
         <span lang="en" className="mt-0.5 block text-white/70">Which language do you prefer?</span>

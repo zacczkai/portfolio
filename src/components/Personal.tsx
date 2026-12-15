@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useInView } from "framer-motion";
 import { ViewTransition, useRef, type CSSProperties } from "react";
+import PreviewPauseToggle from "@/components/PreviewPauseToggle";
 import ProjectPreview from "@/components/ProjectPreview";
 import ValiaFeature from "@/components/ValiaFeature";
 import CinemaReel from "@/components/reel/CinemaReel";
@@ -57,10 +58,12 @@ function VerticalPiece({ project }: { project: VideoProject }) {
         <p className="mt-4 text-pretty text-lg leading-snug text-projetor/80">{projectCopy.summary}</p>
         <Link
           href={localizePath(lang, `/projetos/${project.slug}`)}
+          aria-label={`${copy.open}: ${projectCopy.title}`}
           className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-grade decoration-2 underline-offset-4 hover:text-grade focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-grade"
         >
           {copy.open}<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+        <PreviewPauseToggle className="mt-6 flex w-fit" />
       </div>
     </article>
   );

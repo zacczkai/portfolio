@@ -3,7 +3,7 @@ const LINK = "mt-4 inline-flex min-h-11 items-center underline underline-offset-
 /** Bilingual: an unknown address does not say which language the visitor reads. */
 export default function NotFoundContent() {
   return (
-    <main className="flex min-h-svh flex-col justify-center gap-12 bg-sala px-5 py-20 text-projetor sm:px-8 lg:px-16">
+    <main id="conteudo" tabIndex={-1} className="outline-none flex min-h-svh flex-col justify-center gap-12 bg-sala px-5 py-20 text-projetor sm:px-8 lg:px-16">
       <div lang="pt">
         <h1 className="type-display text-[clamp(2.5rem,6vw,6rem)]">Página não encontrada</h1>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}

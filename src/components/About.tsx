@@ -38,7 +38,7 @@ export default function About() {
               {copy.education.map((education) => (
                 <li key={education.institution} className={ROW}>
                   <span className="text-base font-semibold">{education.institution}</span>
-                  <p className="text-base leading-relaxed text-black/75">{education.course}, {education.status}</p>
+                  <p className="text-pretty text-base leading-relaxed text-black/75">{education.course}, {education.status}</p>
                 </li>
               ))}
             </ul>

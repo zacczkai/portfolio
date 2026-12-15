@@ -111,7 +111,11 @@ export default function PhotoRing({
         </ol>
 
         <motion.div className="fotos-caption" style={{ opacity: detailOpacity }} inert={!isOpen}>
-          <div key={activeStep} className="fotos-caption-body">{renderCaption(activeStep)}</div>
+          <div key={activeStep} className="fotos-caption-body">
+            {renderCaption(activeStep)}
+            {/* the step list is hidden below 1024px, so phones still see where they are */}
+            {stepCount > 1 && <p className="fotos-step-count">{activeStep + 1}/{stepCount}</p>}
+          </div>
         </motion.div>
 
         <motion.nav className="fotos-steps" data-style={stepListStyle} aria-label={stepsLabel} style={{ opacity: detailOpacity }} inert={!isOpen}>

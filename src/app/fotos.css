@@ -295,6 +295,10 @@ html[data-shutter] .fotos-card-print {
   text-underline-offset: 6px;
 }
 
+.fotos-step-count {
+  display: none;
+}
+
 .fotos-steps {
   position: absolute;
   inset: auto var(--stage-gutter) 50% auto;
@@ -392,6 +396,16 @@ html[data-shutter] .fotos-card-print {
 
   .fotos-steps {
     display: none;
+  }
+
+  .fotos-caption .fotos-step-count {
+    display: block;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--tinta);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.875rem;
   }
 }
 

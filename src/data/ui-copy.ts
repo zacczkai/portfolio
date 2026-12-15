@@ -10,16 +10,16 @@ export const uiCopy = {
       photos: "Fotografia",
       contact: "Contato",
       menu: "Menu principal",
+      skip: "Pular para o conteúdo",
       open: "Abrir menu",
       close: "Fechar menu",
     },
     hero: {
       title: "Faço vídeo, motion e design.",
-      description: "Estudo Publicidade e Propaganda no IDP e faço estágio na comunicação da DF-Previcom. Também edito vídeos por conta própria, fotografo e desenvolvo a Valia Investimentos, um app de carteira.",
+      description: "Estudo Publicidade e Propaganda no IDP e faço estágio na comunicação da DF-Previcom. Também edito vídeos por conta própria, fotografo e desenvolvo a Valia Investimentos, um app de carteira de investimentos.",
       availability: "Moro em Brasília e aceito projetos presenciais ou remotos.",
       contactCta: "Entrar em contato",
       downloadCv: "Baixar currículo (PDF)",
-      downloadOtherCv: "Currículo em inglês",
       photoAlt: "Retrato de Enzo Guerreiro",
       doorsLabel: "Projetos",
       institutional: {
@@ -35,6 +35,9 @@ export const uiCopy = {
       view: "Ver projeto",
       timeline: "Linha do tempo dos projetos",
       goTo: "Ir para",
+      pause: "Pausar prévias",
+      play: "Reproduzir prévias",
+      all: "Todos os filmes do rolo",
     },
     institutional: {
       title: "Projetos institucionais",
@@ -53,7 +56,7 @@ export const uiCopy = {
       description: "Carrosséis e posts para as redes da DF-Previcom.",
       carouselLabel: "Carrossel",
       slideUnit: "lâminas",
-      staticTitle: "Posts estáticos",
+      postLabel: "Post",
       open: "Ver projeto",
     },
     about: {
@@ -63,25 +66,25 @@ export const uiCopy = {
       experienceLabel: "Experiência",
       experiences: [
         {
-          period: "2026 – atual",
+          period: "2026–atual",
           role: "Fundador",
           company: "Valia Investimentos",
-          description: "Projeto pessoal: um app de carteira para quem investe na bolsa. Faço o produto, a marca, a identidade visual e a UX. O código é escrito com IA, sob a minha direção.",
+          description: "Projeto pessoal: um app de carteira de investimentos para quem investe na bolsa. Faço o produto, a marca, a identidade visual e a UX. O código é escrito com IA, sob a minha direção.",
         },
         {
-          period: "2025 – atual",
+          period: "2025–atual",
           role: "Estagiário de Comunicação",
           company: "DF-PREVICOM",
           description: "Proposta da nova identidade visual e do manual de marca de 2026. Planejamento mensal e anual de comunicação, e-mail marketing, posts e vídeos para as redes, monitoramento e apoio na captação de eventos.",
         },
         {
-          period: "2024 — 2025",
+          period: "2024–2025",
           role: "Estagiário de Comunicação",
           company: "Infraero Aeroportos",
           description: "Gravação e edição de vídeos de endomarketing e de videoaulas para a universidade corporativa, artes e alguns manuais internos. O material era da intranet, por isso não está aqui.",
         },
         {
-          period: "2023 — 2025",
+          period: "2023–2025",
           role: "Professor de Inglês",
           company: "Wizard by Pearson",
           description: "Aulas de inglês presenciais e online. Em tempo integral de fevereiro de 2023 a julho de 2024, depois só à noite.",
@@ -122,6 +125,11 @@ export const uiCopy = {
       label: "Contato",
       title: "Fale comigo",
       cta: "Enviar e-mail",
+      copyEmail: "Copiar e-mail",
+      copied: "E-mail copiado",
+      copyFailed: "Não deu para copiar. Selecione o endereço acima.",
+      resume: "Currículo em PDF",
+      otherResume: "Currículo em inglês",
       rights: "Todos os direitos reservados.",
     },
     photos: {
@@ -146,7 +154,7 @@ export const uiCopy = {
       contact: "Entrar em contato",
       view: "Modo de ver",
       sequence: "Sequência",
-      contactSheet: "Contato",
+      contactSheet: "Folha de contato",
       close: "Fechar foto",
       previousPhoto: "Foto anterior",
       nextPhoto: "Próxima foto",
@@ -154,8 +162,8 @@ export const uiCopy = {
       zoomOut: "Sair da alta definição",
       zoomLoading: "Carregando em alta qualidade…",
       zoomReady: "Arraste para ver os detalhes",
-      zoomHintClick: "Clique na foto e espere alguns segundos para carregar em alta qualidade",
-      zoomHintTouch: "Toque na foto e espere alguns segundos para carregar em alta qualidade",
+      zoomHintClick: "Clique na foto para ver em alta definição",
+      zoomHintTouch: "Toque na foto para ver em alta definição",
     },
     case: {
       back: "Voltar aos trabalhos",
@@ -184,16 +192,16 @@ export const uiCopy = {
       photos: "Photography",
       contact: "Contact",
       menu: "Main menu",
+      skip: "Skip to content",
       open: "Open menu",
       close: "Close menu",
     },
     hero: {
       title: "I work with video, motion and design.",
-      description: "I study Marketing at IDP and I’m a communications intern at DF-Previcom. I also edit videos on my own, take photos and develop Valia Investimentos, a portfolio app for investors.",
+      description: "I study Advertising at IDP and I’m a communications intern at DF-Previcom. I also edit videos on my own, take photos and develop Valia Investimentos, an investment-tracking app.",
       availability: "I live in Brasília, Brazil, and take on-site or remote projects.",
       contactCta: "Get in touch",
       downloadCv: "Download resume (PDF)",
-      downloadOtherCv: "Resume in Portuguese",
       photoAlt: "Portrait of Enzo Guerreiro",
       doorsLabel: "Projects",
       institutional: {
@@ -209,6 +217,9 @@ export const uiCopy = {
       view: "View project",
       timeline: "Project timeline",
       goTo: "Go to",
+      pause: "Pause previews",
+      play: "Play previews",
+      all: "Every film in the reel",
     },
     institutional: {
       title: "Institutional work",
@@ -227,7 +238,7 @@ export const uiCopy = {
       description: "Carousels and posts for DF-Previcom’s social media.",
       carouselLabel: "Carousel",
       slideUnit: "slides",
-      staticTitle: "Static posts",
+      postLabel: "Post",
       open: "View project",
     },
     about: {
@@ -237,25 +248,25 @@ export const uiCopy = {
       experienceLabel: "Work",
       experiences: [
         {
-          period: "2026 – present",
+          period: "2026–present",
           role: "Founder",
           company: "Valia Investimentos",
-          description: "Personal project: a portfolio app for stock market investors. I handle product, branding, visual identity and UX. The code is written with AI, under my direction.",
+          description: "Personal project: an investment-tracking app for stock market investors. I handle product, branding, visual identity and UX. The code is written with AI, under my direction.",
         },
         {
-          period: "2025 – present",
+          period: "2025–present",
           role: "Communications Intern",
           company: "DF-PREVICOM",
           description: "Proposal of the new visual identity and the 2026 brand manual. Monthly and annual communication planning, email marketing, posts and videos for social media, monitoring and event coverage support.",
         },
         {
-          period: "2024 — 2025",
+          period: "2024–2025",
           role: "Communications Intern",
           company: "Infraero Aeroportos",
           description: "Filming and editing internal marketing videos and video lessons for the corporate university, plus artwork and some internal manuals. The material lived on the intranet, so it is not shown here.",
         },
         {
-          period: "2023 — 2025",
+          period: "2023–2025",
           role: "English Teacher",
           company: "Wizard by Pearson",
           description: "In-person and online English classes. Full-time from February 2023 to July 2024, evenings only after that.",
@@ -264,7 +275,7 @@ export const uiCopy = {
       education: [
         {
           institution: "IDP",
-          course: "Marketing",
+          course: "Advertising",
           status: "6th semester, morning classes",
         },
         {
@@ -296,6 +307,11 @@ export const uiCopy = {
       label: "Contact",
       title: "Get in touch",
       cta: "Send an email",
+      copyEmail: "Copy email",
+      copied: "Email copied",
+      copyFailed: "Could not copy. Select the address above.",
+      resume: "Resume (PDF)",
+      otherResume: "Resume in Portuguese",
       rights: "All rights reserved.",
     },
     photos: {
@@ -328,8 +344,8 @@ export const uiCopy = {
       zoomOut: "Leave high definition",
       zoomLoading: "Loading high quality…",
       zoomReady: "Drag to see the details",
-      zoomHintClick: "Click the photo and wait a few seconds to load it in high quality",
-      zoomHintTouch: "Tap the photo and wait a few seconds to load it in high quality",
+      zoomHintClick: "Click the photo to view it in high definition",
+      zoomHintTouch: "Tap the photo to view it in high definition",
     },
     case: {
       back: "Back to work",
@@ -393,6 +409,10 @@ export function localizeRole(language: Language, role: string) {
   return roleLabels[language][role] ?? role;
 }
 
+/** "Motion pessoal" in Portuguese, "Personal motion" in English: each language puts the adjective in its own place. */
 export function getProjectLabel(language: Language, project: Pick<Project, "discipline" | "context">) {
-  return `${disciplineLabels[language][project.discipline]} ${contextLabels[language][project.context]}`;
+  const discipline = disciplineLabels[language][project.discipline];
+  const context = contextLabels[language][project.context];
+  if (language === "pt") return `${discipline} ${context}`;
+  return `${context.charAt(0).toUpperCase()}${context.slice(1)} ${discipline.toLowerCase()}`;
 }

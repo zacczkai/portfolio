@@ -446,6 +446,7 @@ export const projects: readonly Project[] = [
   {
     id: "pp3",
     grade: "#E3C98F",
+    highlight: { pt: "14,2 mil visualizações", en: "14,200 views" },
     slug: "naruto-manga-motion",
     discipline: "motion",
     context: "authorial",
@@ -461,6 +462,7 @@ export const projects: readonly Project[] = [
           "Animei quatro quadros estáticos do mangá.",
           "Separei e reconstruí os planos no Photoshop e animei expressões, corpos e cabelos no After Effects.",
           "O parallax vem de câmeras 3D, Null Objects e mudanças de foco.",
+          "Teve 14,2 mil visualizações.",
         ],
       },
       en: {
@@ -471,6 +473,7 @@ export const projects: readonly Project[] = [
           "I animated four static manga panels.",
           "I separated and rebuilt the layers in Photoshop, then animated expressions, bodies and hair in After Effects.",
           "The parallax comes from 3D cameras, null objects and focus changes.",
+          "It got 14,200 views.",
         ],
       },
     },

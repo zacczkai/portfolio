@@ -4,8 +4,8 @@ export const uiCopy = {
   pt: {
     nav: {
       role: "Motion, edição e design",
-      institutional: "Institucional",
-      personal: "Pessoal",
+      video: "Vídeo",
+      design: "Design",
       about: "Trajetória",
       photos: "Fotografia",
       contact: "Contato",
@@ -22,13 +22,14 @@ export const uiCopy = {
       downloadCv: "Baixar currículo (PDF)",
       photoAlt: "Retrato de Enzo Guerreiro",
       doorsLabel: "Projetos",
-      institutional: {
-        title: "Institucionais",
-        description: "Nova identidade, vídeos, posts e impressos da DF-Previcom.",
+      scrollCue: "Role para baixo para ver meus trabalhos",
+      video: {
+        title: "Vídeo",
+        description: "Motion para a DF-Previcom, edições de filmes e animação de mangá.",
       },
-      personal: {
-        title: "Pessoais",
-        description: "Um app de investimentos, edições de filmes e animação de mangá.",
+      design: {
+        title: "Design",
+        description: "Identidade e posts da DF-Previcom e um app de investimentos.",
       },
     },
     reel: {
@@ -39,25 +40,25 @@ export const uiCopy = {
       play: "Reproduzir prévias",
       all: "Todos os filmes do rolo",
     },
-    institutional: {
-      title: "Projetos institucionais",
-      description: "O que fiz no estágio de comunicação da DF-Previcom, a previdência complementar dos servidores públicos do Distrito Federal: a nova identidade, vídeos, posts, impressos e brindes.",
-      videoTitle: "Vídeo",
-      open: "Ver projeto",
-    },
-    personal: {
-      title: "Projetos pessoais",
-      description: "Um app que estou desenvolvendo e edições com cenas de filmes e mangás, que faço para testar montagem, cor e som.",
-      sampleData: "A tela mostra dados fictícios.",
+    video: {
+      title: "Vídeo",
+      description: "Motion para a DF-Previcom, onde faço estágio, e edições pessoais com cenas de filmes e mangás, que uso para testar montagem, cor e som.",
       open: "Ver projeto",
     },
     design: {
       title: "Design",
-      description: "Carrosséis e posts para as redes da DF-Previcom.",
+      description: "A nova identidade e os posts da DF-Previcom, a previdência complementar dos servidores públicos do Distrito Federal, e o app que estou desenvolvendo.",
+      carouselsTitle: "Carrosséis",
       carouselLabel: "Carrossel",
       slideUnit: "lâminas",
-      postLabel: "Post",
+      sampleData: "A tela mostra dados fictícios.",
       open: "Ver projeto",
+    },
+    projects: {
+      title: "Todos os projetos",
+      description: "Trabalhos do estágio na DF-Previcom e projetos pessoais. A etiqueta de cada um diz de onde ele veio.",
+      areas: { video: "Vídeo", design: "Design" },
+      seeAll: { video: ["Ver os", "vídeos"], design: ["Ver os", "projetos de design"] },
     },
     about: {
       title: "Trajetória",
@@ -126,6 +127,7 @@ export const uiCopy = {
       title: "Fale comigo",
       cta: "Enviar e-mail",
       copyEmail: "Copiar e-mail",
+      whatsappMessage: "Oi, Enzo! Vi seu portfólio e queria conversar sobre um projeto.",
       copied: "E-mail copiado",
       copyFailed: "Não deu para copiar. Selecione o endereço acima.",
       resume: "Currículo em PDF",
@@ -166,7 +168,7 @@ export const uiCopy = {
       zoomHintTouch: "Toque na foto para ver em alta definição",
     },
     case: {
-      back: "Voltar aos trabalhos",
+      back: "Todos os projetos",
       project: "Projeto",
       role: "Atuação",
       tools: "Ferramentas",
@@ -186,8 +188,8 @@ export const uiCopy = {
   en: {
     nav: {
       role: "Motion, editing and design",
-      institutional: "Institutional",
-      personal: "Personal",
+      video: "Video",
+      design: "Design",
       about: "Experience",
       photos: "Photography",
       contact: "Contact",
@@ -204,13 +206,14 @@ export const uiCopy = {
       downloadCv: "Download resume (PDF)",
       photoAlt: "Portrait of Enzo Guerreiro",
       doorsLabel: "Projects",
-      institutional: {
-        title: "Institutional",
-        description: "New identity, videos, posts and print for DF-Previcom.",
+      scrollCue: "Scroll down to see my work",
+      video: {
+        title: "Video",
+        description: "Motion for DF-Previcom, film edits and manga animation.",
       },
-      personal: {
-        title: "Personal",
-        description: "An investment app, film edits and manga animation.",
+      design: {
+        title: "Design",
+        description: "Identity and posts for DF-Previcom, and an investment app.",
       },
     },
     reel: {
@@ -221,25 +224,25 @@ export const uiCopy = {
       play: "Play previews",
       all: "Every film in the reel",
     },
-    institutional: {
-      title: "Institutional work",
-      description: "Work from my communications internship at DF-Previcom, the supplementary pension fund for public servants of Brazil’s Federal District: the new identity, videos, posts, print and merchandise.",
-      videoTitle: "Video",
-      open: "View project",
-    },
-    personal: {
-      title: "Personal work",
-      description: "An app I am developing, and edits with scenes from films and manga that I make to try out cutting, color and sound.",
-      sampleData: "The screen shows fictional data.",
+    video: {
+      title: "Video",
+      description: "Motion for DF-Previcom, where I am an intern, and personal edits with scenes from films and manga, which I use to try out cutting, color and sound.",
       open: "View project",
     },
     design: {
       title: "Design",
-      description: "Carousels and posts for DF-Previcom’s social media.",
+      description: "The new identity and the posts for DF-Previcom, the supplementary pension fund for public servants of Brazil’s Federal District, and the app I am developing.",
+      carouselsTitle: "Carousels",
       carouselLabel: "Carousel",
       slideUnit: "slides",
-      postLabel: "Post",
+      sampleData: "The screen shows fictional data.",
       open: "View project",
+    },
+    projects: {
+      title: "All projects",
+      description: "Work from my internship at DF-Previcom and personal projects. The label on each one says where it came from.",
+      areas: { video: "Video", design: "Design" },
+      seeAll: { video: ["See all", "videos"], design: ["See all", "design projects"] },
     },
     about: {
       title: "Experience",
@@ -308,6 +311,7 @@ export const uiCopy = {
       title: "Get in touch",
       cta: "Send an email",
       copyEmail: "Copy email",
+      whatsappMessage: "Hi, Enzo! I saw your portfolio and would like to talk about a project.",
       copied: "Email copied",
       copyFailed: "Could not copy. Select the address above.",
       resume: "Resume (PDF)",
@@ -348,7 +352,7 @@ export const uiCopy = {
       zoomHintTouch: "Tap the photo to view it in high definition",
     },
     case: {
-      back: "Back to work",
+      back: "All projects",
       project: "Project",
       role: "Role",
       tools: "Tools",

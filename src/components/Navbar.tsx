@@ -12,7 +12,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { localizePath, stripLanguage } from "@/lib/routes";
 
-const SECTION_IDS = ["institucional", "pessoal", "sobre", "fotos", "contato"];
+const SECTION_IDS = ["video", "design", "fotos", "sobre", "contato"];
 const READING_LINE = 0.4;
 
 /** Playhead position in clips: 0 is the start of the first section, 1 the start of the second, and so on. */
@@ -48,7 +48,7 @@ export default function Navbar() {
   const isHome = stripLanguage(pathname) === "/";
   const isLight = isHome && isOverLight;
   // the reel needs the whole phone screen while it plays
-  const hideOnPhone = isHome && activeSection === "pessoal" && isScrollingDown && !isDrawerOpen;
+  const hideOnPhone = isHome && activeSection === "video" && isScrollingDown && !isDrawerOpen;
 
   const readSections = useCallback(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-tone]"));
@@ -73,10 +73,10 @@ export default function Navbar() {
 
   const links = useMemo<{ id: string; label: string; href?: string }[]>(
     () => [
-      { id: "institucional", label: copy.institutional },
-      { id: "pessoal", label: copy.personal },
-      { id: "sobre", label: copy.about },
+      { id: "video", label: copy.video },
+      { id: "design", label: copy.design },
       { id: "fotos", label: copy.photos, href: localizePath(lang, "/fotos") },
+      { id: "sobre", label: copy.about },
       { id: "contato", label: copy.contact },
     ],
     [copy, lang],

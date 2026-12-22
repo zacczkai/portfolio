@@ -6,8 +6,9 @@ import { ArrowUpRight } from "lucide-react";
 import PhotoRow from "@/components/PhotoRow";
 import { useLanguage } from "@/context/LanguageContext";
 import { identityProject } from "@/data/projects";
-import { uiCopy } from "@/data/ui-copy";
+import { getProjectLabel, uiCopy } from "@/data/ui-copy";
 import { localizePath } from "@/lib/routes";
+import { keepWhole } from "@/lib/typography";
 
 const sections = identityProject.sections ?? [];
 const palette = sections.flatMap(({ blocks = [] }) => blocks).find((block) => block.kind === "colors");
@@ -32,9 +33,10 @@ export default function IdentityFeature() {
       )}
       <div className="mx-auto grid max-w-[1600px] gap-x-12 gap-y-10 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-20 xl:px-16">
         <header className="flex flex-col">
-          <h3 className="type-display text-balance text-[clamp(2.5rem,5vw,5.5rem)]">{copy.shortTitle}</h3>
+          <h3 className="type-display text-balance text-[clamp(2.5rem,5vw,5.5rem)]">{keepWhole(copy.shortTitle)}</h3>
+          <p className="mt-3 text-sm text-black/60">{getProjectLabel(lang, identityProject)}, {identityProject.year}</p>
           <div className="mt-5 max-w-[52ch] space-y-3 text-pretty text-lg leading-snug text-black/75 lg:mt-auto lg:pt-10">
-            {copy.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {copy.description.map((paragraph) => <p key={paragraph}>{keepWhole(paragraph)}</p>)}
           </div>
           <Link
             href={href}

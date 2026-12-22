@@ -1,6 +1,7 @@
 export type Language = "pt" | "en";
 export type ProjectDiscipline = "motion" | "design" | "product";
 export type ProjectContext = "institutional" | "authorial";
+export type ProjectArea = "video" | "design";
 export type HomeSection = "motion-featured" | "design-showcase";
 
 export interface ProjectCopy {
@@ -68,6 +69,8 @@ export interface Project {
   copy: Record<Language, ProjectCopy>;
   media: ProjectMedia;
   sections?: readonly CaseSection[];
+  /** Next step for whoever wants more than the case. Opens WhatsApp with the message ready. */
+  action?: { label: Record<Language, string>; message: Record<Language, string> };
 }
 
 export type VideoProject = Project & { media: Extract<ProjectMedia, { kind: "video" }> };
@@ -240,6 +243,10 @@ export const projects: readonly Project[] = [
     year: "2026",
     roles: ["Produto", "Marca", "UX e interface"],
     tools: ["Claude", "ChatGPT", "React", "Django"],
+    action: {
+      label: { pt: "Quero testar o beta", en: "I want to try the beta" },
+      message: { pt: "Oi, Enzo! Quero testar o beta da Valia.", en: "Hi, Enzo! I want to try the Valia beta." },
+    },
     copy: {
       pt: {
         title: "Valia Investimentos",
@@ -606,7 +613,6 @@ export const projects: readonly Project[] = [
     discipline: "design",
     context: "institutional",
     year: "2025",
-    homePlacement: { section: "design-showcase", order: 4 },
     roles: ["Direção de arte", "Design", "Copy"],
     tools: ["Photoshop", "Illustrator"],
     copy: {
@@ -629,8 +635,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. No Halloween, a questão era falar de medo sem fugir do tema da fundação."],
-        en: ["Holidays were part of the communication plan I put together. For Halloween, the question was how to talk about fear without leaving the fund’s subject behind."],
+        pt: ["No Halloween, a questão era falar de medo sem fugir do tema da fundação."],
+        en: ["For Halloween, the question was how to talk about fear without leaving the fund’s subject behind."],
       },
       decisions: {
         pt: [
@@ -656,7 +662,6 @@ export const projects: readonly Project[] = [
     discipline: "design",
     context: "institutional",
     year: "2026",
-    homePlacement: { section: "design-showcase", order: 5 },
     roles: ["Direção de arte", "Design", "Copy"],
     tools: ["Photoshop"],
     copy: {
@@ -679,8 +684,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. Esta pesa mais para a DF-Previcom, que é a previdência dos servidores do Distrito Federal."],
-        en: ["Holidays were part of the communication plan I put together. This one matters more to DF-Previcom, the pension fund for public servants of the Federal District."],
+        pt: ["Entre as datas comemorativas do calendário, esta pesa mais para a DF-Previcom, que é a previdência dos servidores do Distrito Federal."],
+        en: ["Among the holidays on the calendar, this one matters more to DF-Previcom, the pension fund for public servants of the Federal District."],
       },
       decisions: {
         pt: [
@@ -706,7 +711,6 @@ export const projects: readonly Project[] = [
     discipline: "design",
     context: "institutional",
     year: "2025",
-    homePlacement: { section: "design-showcase", order: 6 },
     roles: ["Direção de arte", "Design", "Copy"],
     tools: ["Photoshop", "Illustrator"],
     copy: {
@@ -729,8 +733,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["Datas comemorativas entravam no planejamento de comunicação que eu montava. Em vez de só dar parabéns, a peça puxa a data para a educação financeira, um dos temas da instituição."],
-        en: ["Holidays were part of the communication plan I put together. Instead of a plain greeting, the piece pulls the date toward financial education, one of the institution’s themes."],
+        pt: ["Em vez de só dar parabéns, a peça puxa a data para a educação financeira, um dos temas da instituição."],
+        en: ["Instead of a plain greeting, the piece pulls the date toward financial education, one of the institution’s themes."],
       },
       decisions: {
         pt: [
@@ -773,8 +777,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["O tema entrou no planejamento de comunicação que eu montava. O conselho é o órgão máximo da fundação, e metade dele é eleita pelos próprios participantes, mas o assunto costuma vir em linguagem de estatuto."],
-        en: ["The topic was part of the communication plan I put together. The council is the fund’s highest body, and half of it is elected by the members themselves, but the subject usually comes in the language of bylaws."],
+        pt: ["O tema faz parte do planejamento de comunicação que eu monto. O conselho é o órgão máximo da fundação, e metade dele é eleita pelos próprios participantes, mas o assunto costuma vir em linguagem de estatuto."],
+        en: ["The topic is part of the communication plan I put together. The council is the fund’s highest body, and half of it is elected by the members themselves, but the subject usually comes in the language of bylaws."],
       },
       decisions: {
         pt: [
@@ -827,8 +831,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["Educação financeira é um tema fixo do planejamento de comunicação que eu montava. A ideia era mostrar o caminho do planejamento até a previdência, um passo por lâmina."],
-        en: ["Financial education is a recurring topic in the communication plan I put together. The idea was to show the path from planning to a pension, one step per slide."],
+        pt: ["Educação financeira é um tema fixo nas redes da DF-Previcom. A ideia era mostrar o caminho do planejamento até a previdência, um passo por lâmina."],
+        en: ["Financial education is a recurring topic on DF-Previcom’s social media. The idea was to show the path from planning to a pension, one step per slide."],
       },
       decisions: {
         pt: [
@@ -879,8 +883,8 @@ export const projects: readonly Project[] = [
     },
     sections: designCase({
       brief: {
-        pt: ["O tema entrou no planejamento de comunicação que eu montava. Reserva de emergência interessa a qualquer pessoa, não só a quem já está no plano, e abre caminho para falar de previdência."],
-        en: ["The topic was part of the communication plan I put together. An emergency fund matters to anyone, not only to plan members, and it opens the way to talk about pensions."],
+        pt: ["Reserva de emergência interessa a qualquer pessoa, não só a quem já está no plano, e abre caminho para falar de previdência."],
+        en: ["An emergency fund matters to anyone, not only to plan members, and it opens the way to talk about pensions."],
       },
       decisions: {
         pt: [
@@ -956,23 +960,20 @@ export const featuredProjects = projects
   .filter((project) => project.homePlacement?.section === "motion-featured")
   .sort((a, b) => (a.homePlacement?.order ?? 0) - (b.homePlacement?.order ?? 0));
 
-export const institutionalProjects = projects.filter((project) => project.context === "institutional");
-export const personalProjects = projects.filter((project) => project.context === "authorial");
+export const PROJECT_AREAS: readonly ProjectArea[] = ["video", "design"];
+
+/** What the work is. Who it was made for is the context, shown as a label. */
+export function getProjectArea(project: Project): ProjectArea {
+  return project.discipline === "motion" ? "video" : "design";
+}
+
+export function getProjectsByArea(area: ProjectArea) {
+  return projects.filter((project) => getProjectArea(project) === area);
+}
 
 const isVideo = (project: Project): project is VideoProject => project.media.kind === "video";
 
-export const reelProjects: readonly VideoProject[] = [
-  ...featuredProjects.filter((project) => project.context === "authorial"),
-  ...personalProjects.filter((project) => !project.homePlacement),
-]
-  .filter(isVideo)
-  .filter((project) => project.media.orientation === "landscape");
-
-export const personalVerticals: readonly VideoProject[] = personalProjects
-  .filter(isVideo)
-  .filter((project) => project.media.orientation === "portrait");
-
-export const institutionalVideos: readonly VideoProject[] = institutionalProjects.filter(isVideo);
+export const reelProjects: readonly VideoProject[] = featuredProjects.filter(isVideo);
 
 export const designProjects = projects
   .filter((project) => project.homePlacement?.section === "design-showcase")
@@ -984,9 +985,9 @@ function getFeature(id: string) {
   return project;
 }
 
-export const printProject = getFeature("imp1");
 export const identityProject = getFeature("id1");
 export const valiaProject = getFeature("val1");
+export const mangaProject = getFeature("pp3");
 
 export function getPosterTime(media: VideoProject["media"]) {
   return media.posterAt ?? media.preview.start;
@@ -999,7 +1000,7 @@ export function getProjectBySlug(slug: string) {
 export function getAdjacentProjects(slug: string) {
   const current = getProjectBySlug(slug);
   if (!current) return undefined;
-  const siblings = projects.filter((project) => project.context === current.context);
+  const siblings = getProjectsByArea(getProjectArea(current));
   const currentIndex = siblings.indexOf(current);
   return {
     previous: siblings[(currentIndex - 1 + siblings.length) % siblings.length],

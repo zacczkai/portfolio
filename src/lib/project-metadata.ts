@@ -16,3 +16,12 @@ export function getProjectMetadata(language: Language, slug: string): Metadata {
     image: { url: getProjectCover(project, 1600), alt: copy.title },
   });
 }
+
+const INDEX_COPY = {
+  pt: { title: "Projetos | Enzo Guerreiro", description: "Todos os projetos de Enzo Guerreiro: vídeo, motion, identidade visual, posts e impressos." },
+  en: { title: "Projects | Enzo Guerreiro", description: "All projects by Enzo Guerreiro: video, motion, visual identity, posts and print." },
+};
+
+export function getProjectsMetadata(language: Language): Metadata {
+  return createPageMetadata({ language, path: "/projetos", ...INDEX_COPY[language] });
+}

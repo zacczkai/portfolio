@@ -2,12 +2,12 @@
 
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { BEHANCE, getWhatsAppUrl, LINKEDIN, TIKTOK } from "@/lib/contact";
 import { RESUMES } from "@/lib/resumes";
 import { uiCopy } from "@/data/ui-copy";
 import { useLanguage } from "@/context/LanguageContext";
 
 const EMAIL = "enzoguerreiro05@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/enzo-guerreiro-568a4b233/";
 const SOCIAL_LINK = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-projetor";
 const ACTION = "inline-flex min-h-12 items-center gap-2.5 border border-white/30 px-5 text-base font-semibold transition-colors hover:border-projetor focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-projetor focus-visible:ring-offset-2 focus-visible:ring-offset-sala";
 
@@ -49,6 +49,9 @@ export default function Contact() {
         </a>
 
         <div className="mt-8 flex flex-wrap gap-3">
+          <a href={getWhatsAppUrl(copy.whatsappMessage)} target="_blank" rel="noreferrer" className={ACTION}>
+            WhatsApp<ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
           <button type="button" onClick={copyEmail} className={`${ACTION} cursor-pointer`}>
             {copyState === "copied" ? <Check className="h-4 w-4 text-grade" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
             {copyState === "copied" ? copy.copied : copy.copyEmail}
@@ -75,8 +78,8 @@ export default function Contact() {
 
         <div className="mt-14 flex flex-col gap-2 border-t border-white/15 pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-6 font-medium">
-            <a className={SOCIAL_LINK} href="https://behance.net/raajzkai" target="_blank" rel="noreferrer">Behance</a>
-            <a className={SOCIAL_LINK} href="https://tiktok.com/@zacc.an" target="_blank" rel="noreferrer">TikTok</a>
+            <a className={SOCIAL_LINK} href={BEHANCE} target="_blank" rel="noreferrer">Behance</a>
+            <a className={SOCIAL_LINK} href={TIKTOK} target="_blank" rel="noreferrer">TikTok</a>
           </div>
           <p className="text-penumbra">© {new Date().getFullYear()} Enzo Guerreiro. {copy.rights}</p>
         </div>

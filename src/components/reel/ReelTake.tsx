@@ -8,6 +8,7 @@ import ProjectPreview from "@/components/ProjectPreview";
 import type { Language, VideoProject } from "@/data/projects";
 import { getProjectLabel, localizeRole } from "@/data/ui-copy";
 import { localizePath } from "@/lib/routes";
+import { keepWhole } from "@/lib/typography";
 
 interface ReelTakeProps {
   project: VideoProject;
@@ -57,7 +58,7 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
         </ViewTransition>
       </motion.div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-[var(--reel-rail)] grid h-[var(--reel-caption)] content-center gap-y-1 bg-sala px-5 sm:px-8 lg:grid-cols-[clamp(13rem,22vw,26rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-x-10 lg:px-12 xl:px-16">
+      <div className="pointer-events-none absolute inset-x-0 bottom-[var(--reel-rail)] grid h-[var(--reel-caption)] content-center gap-y-1 bg-sala px-5 sm:px-8 lg:grid-cols-[clamp(13rem,30vw,34rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-x-10 lg:px-12 xl:px-16">
         <motion.h3
           className="reel-detail whitespace-nowrap text-[clamp(1.875rem,3.1vw,3.25rem)] font-bold leading-none tracking-[-0.015em] text-projetor"
           style={{ fontStretch, opacity: detailOpacity }}
@@ -65,13 +66,15 @@ export default function ReelTake({ project, index, isLast, language, isActive, i
           {copy.shortTitle}
         </motion.h3>
         <motion.div className="reel-detail min-w-0 max-w-[68ch]" style={{ opacity: detailOpacity, y: detailY }}>
-          <p className="text-pretty text-sm leading-snug text-projetor lg:text-base">{copy.summary}</p>
+          <p className="text-pretty text-sm leading-snug text-projetor lg:text-base">{keepWhole(copy.summary)}</p>
           <p className="mt-0.5 hidden truncate text-sm text-projetor/65 lg:block">
             {getProjectLabel(language, project)}, {project.year}. {project.roles.map((role) => localizeRole(language, role)).join(", ")}.
           </p>
         </motion.div>
         <motion.div className="reel-detail flex items-center gap-5" style={{ opacity: detailOpacity, y: detailY }}>
-          {project.highlight && <p className="text-sm font-semibold text-grade">{project.highlight[language]}</p>}
+          {project.highlight
+            ? <p className="text-sm font-semibold text-grade">{project.highlight[language]}</p>
+            : <p className="text-sm text-projetor/65 lg:hidden">{getProjectLabel(language, project)}</p>}
           <Link
             href={localizePath(language, `/projetos/${project.slug}`)}
             aria-label={`${viewLabel}: ${copy.title}`}

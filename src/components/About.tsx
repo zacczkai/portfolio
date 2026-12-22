@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 import { uiCopy } from "@/data/ui-copy";
+import { keepWhole } from "@/lib/typography";
 
 const ROW = "grid gap-x-6 gap-y-1 border-t border-black/15 py-5 sm:grid-cols-[10rem_minmax(0,1fr)]";
 const HEADING = "mb-4 text-2xl font-bold";
@@ -23,7 +24,7 @@ export default function About() {
                 <li key={`${experience.company}-${experience.period}`} className={ROW}>
                   <span className="text-sm tabular-nums text-black/60">{experience.period}</span>
                   <div>
-                    <h4 className="text-xl font-semibold leading-tight">{experience.company}</h4>
+                    <h4 className="text-xl font-semibold leading-tight">{keepWhole(experience.company)}</h4>
                     <p className="mt-1 text-base text-mata">{experience.role}</p>
                     <p className="mt-2 max-w-[62ch] text-pretty text-base leading-relaxed text-black/75">{experience.description}</p>
                   </div>

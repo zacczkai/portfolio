@@ -5,6 +5,8 @@ import {
   featuredProjects,
   getAdjacentProjects,
   getProjectBySlug,
+  getProjectsByArea,
+  PROJECT_AREAS,
   projects,
 } from "../src/data/projects.ts";
 import * as cloudinary from "../src/lib/cloudinary.ts";
@@ -83,9 +85,9 @@ test("orders the three cinematic highlights as Spider-Verse, Institutional and L
   );
 });
 
-test("provides circular previous and next case navigation inside one context", () => {
-  for (const context of ["institutional", "authorial"]) {
-    const siblings = projects.filter((project) => project.context === context);
+test("provides circular previous and next case navigation inside one area", () => {
+  for (const area of PROJECT_AREAS) {
+    const siblings = getProjectsByArea(area);
     const first = siblings[0];
     const last = siblings.at(-1);
 
@@ -137,14 +139,20 @@ test("keeps every case section bilingual, with sized images and valid links", ()
   }
 });
 
-test("places design projects explicitly and shows carousel work first", () => {
+test("puts every project in exactly one area", () => {
+  assert.equal(getProjectsByArea("video").length, 7);
+  assert.equal(getProjectsByArea("design").length, 9);
+  assert.equal(PROJECT_AREAS.flatMap(getProjectsByArea).length, projects.length);
+});
+
+test("keeps only the carousels in the home design row", () => {
   const design = projects
     .filter((project) => project.homePlacement?.section === "design-showcase")
     .sort((a, b) => a.homePlacement.order - b.homePlacement.order);
 
-  assert.equal(design.length, 6);
+  assert.equal(design.length, 3);
   assert.deepEqual(
-    design.slice(0, 3).map((project) => project.media.kind),
+    design.map((project) => project.media.kind),
     ["gallery", "gallery", "gallery"],
   );
 });

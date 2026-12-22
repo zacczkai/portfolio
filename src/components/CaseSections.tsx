@@ -5,6 +5,7 @@ import ColorPalette from "@/components/ColorPalette";
 import PhotoRow from "@/components/PhotoRow";
 import type { CaseBlock, CaseSection, Language } from "@/data/projects";
 import { localizePath } from "@/lib/routes";
+import { keepWhole } from "@/lib/typography";
 
 export default function CaseSections({ sections, language }: { sections: readonly CaseSection[]; language: Language }) {
   return sections.map(({ title, body, blocks, link }) => (
@@ -12,7 +13,7 @@ export default function CaseSections({ sections, language }: { sections: readonl
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-12">
         <h2 className="type-display text-balance text-[clamp(2.25rem,4.5vw,4.5rem)]">{title[language]}</h2>
         <div className="max-w-[62ch] space-y-4 text-pretty text-lg leading-relaxed text-projetor/85">
-          {body[language].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {body[language].map((paragraph) => <p key={paragraph}>{keepWhole(paragraph)}</p>)}
         </div>
       </div>
       {blocks && (

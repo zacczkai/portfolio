@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getPosterTime, institutionalVideos, personalVerticals, reelProjects } from "../src/data/projects.ts";
+import { getPosterTime, getProjectBySlug, mangaProject, reelProjects } from "../src/data/projects.ts";
 import {
   formatTimecode,
   getActiveTake,
@@ -36,23 +36,22 @@ test("sizes timeline clips by their real preview duration", () => {
   assert.deepEqual(getClipStops([1, 1, 2]), [0, 0.25, 0.5, 1]);
 });
 
-test("institutional video keeps the landscape piece first and skips the black opening frame", () => {
-  assert.deepEqual(institutionalVideos.map((project) => project.slug), [
-    "institucional-7-anos",
-    "workshop-df-previcom",
-    "conselho-deliberativo",
-  ]);
-  const council = institutionalVideos.find((project) => project.slug === "conselho-deliberativo");
+test("posters skip the black opening frame when a video has one", () => {
+  const council = getProjectBySlug("conselho-deliberativo");
+  const workshop = getProjectBySlug("workshop-df-previcom");
   assert.equal(getPosterTime(council.media), 4);
-  assert.equal(getPosterTime(institutionalVideos[1].media), institutionalVideos[1].media.preview.start);
+  assert.equal(getPosterTime(workshop.media), workshop.media.preview.start);
 });
 
-test("the reel holds only personal landscape pieces, featured work first", () => {
+test("the reel holds the three featured landscape videos", () => {
   assert.deepEqual(reelProjects.map((project) => project.slug), [
     "spider-verse",
+    "institucional-7-anos",
     "la-la-land",
-    "fight-club",
   ]);
-  assert.deepEqual(personalVerticals.map((project) => project.slug), ["naruto-manga-motion"]);
-  for (const project of reelProjects) assert.match(project.grade ?? "", /^#[0-9A-F]{6}$/i);
+  assert.equal(mangaProject.slug, "naruto-manga-motion");
+  for (const project of reelProjects) {
+    assert.equal(project.media.orientation, "landscape");
+    assert.match(project.grade ?? "", /^#[0-9A-F]{6}$/i);
+  }
 });

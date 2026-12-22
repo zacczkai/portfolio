@@ -9,5 +9,5 @@ export const metadata = createPageMetadata({
 });
 
 export default function Page() {
-  return <HomePage />;
+  return <HomePage language="en" />;
 }

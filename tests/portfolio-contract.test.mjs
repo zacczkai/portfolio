@@ -39,15 +39,15 @@ test("keeps preview video and static project route accessibility contracts", asy
   assert.match(route, /notFound\(\)/);
 });
 
-test("presents the author first, then institutional and personal work apart", async () => {
+test("presents the author first, then the work by area, with photos before the experience", async () => {
   const page = await read("src/components/HomePage.tsx");
   const navbar = await read("src/components/Navbar.tsx");
-  const institutional = await read("src/components/Institutional.tsx");
+  const design = await read("src/components/DesignSection.tsx");
 
-  assert.match(page, /<Hero \/>\s*<Institutional \/>\s*<Personal \/>/);
-  assert.match(institutional, /DesignShowcase/);
-  assert.match(navbar, /id: "institucional"/);
-  assert.match(navbar, /id: "pessoal"/);
+  assert.match(page, /<Hero \/>\s*<VideoSection \/>\s*<DesignSection \/>\s*<PhotosTeaser photos=\{getTeaserPhotos\(\)\} \/>\s*<About \/>/);
+  assert.match(design, /DesignShowcase/);
+  assert.match(navbar, /id: "video"/);
+  assert.match(navbar, /id: "design"/);
 });
 
 test("uses a reusable accessible carousel instead of a static gallery grid", async () => {

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getPathLanguage, localizePath, stripLanguage, switchLanguagePath } from "../src/lib/routes.ts";
+import { keepWhole } from "../src/lib/typography.ts";
 
 const pairs = [
   ["/", "/en"],
@@ -9,6 +10,8 @@ const pairs = [
   ["/fotos", "/en/photos"],
   ["/fotos?ver=contato", "/en/photos?ver=contato"],
   ["/fotos/cafe", "/en/photos/cafe"],
+  ["/projetos", "/en/projects"],
+  ["/projetos#video", "/en/projects#video"],
   ["/projetos/valia-investimentos", "/en/projects/valia-investimentos"],
 ];
 
@@ -29,4 +32,10 @@ test("reads the language only from the /en prefix", () => {
   assert.equal(getPathLanguage("/en/photos"), "en");
   assert.equal(getPathLanguage("/energia"), "pt");
   assert.equal(getPathLanguage("/projetos/en"), "pt");
+});
+
+test("never splits DF-Previcom at the hyphen", () => {
+  assert.equal(keepWhole("na DF-Previcom, em"), "na DF\u2060-\u2060Previcom, em");
+  assert.equal(keepWhole("DF-PREVICOM"), "DF\u2060-\u2060PREVICOM");
+  assert.equal(keepWhole("pós-graduação"), "pós-graduação");
 });

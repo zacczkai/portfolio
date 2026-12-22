@@ -146,7 +146,7 @@ test("links the home page and menu to the photo portfolio without loading its da
   const navbar = await read("src/components/Navbar.tsx");
   const teaser = await read("src/components/photos/PhotosTeaser.tsx");
 
-  assert.match(page, /<PhotosTeaser \/>\s*<Contact \/>/);
+  assert.match(page, /<PhotosTeaser photos=\{getTeaserPhotos\(\)\} \/>\s*<About \/>/);
   assert.match(navbar, /href: localizePath\(lang, "\/fotos"\)/);
   assert.match(teaser, /href=\{localizePath\(lang, "\/fotos"\)\}/);
   for (const source of [page, navbar, teaser]) assert.doesNotMatch(source, /data\/photos/);

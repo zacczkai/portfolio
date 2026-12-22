@@ -56,6 +56,7 @@ function VerticalPiece({ project }: { project: VideoProject }) {
       <div className="max-w-[40ch]">
         <h3 className="type-display text-balance text-[clamp(2.5rem,5vw,5rem)]">{projectCopy.shortTitle}</h3>
         <p className="mt-4 text-pretty text-lg leading-snug text-projetor/80">{projectCopy.summary}</p>
+        {project.highlight && <p className="mt-3 text-sm font-semibold text-grade">{project.highlight[lang]}</p>}
         <Link
           href={localizePath(lang, `/projetos/${project.slug}`)}
           aria-label={`${copy.open}: ${projectCopy.title}`}
